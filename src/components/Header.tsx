@@ -10,54 +10,52 @@ export async function Header() {
   const { profile } = await getSession();
 
   return (
-    <header className="no-print sticky top-0 z-40 bg-navy-900 text-white shadow">
+    <header className="no-print sticky top-0 z-40 border-b border-navy-100 bg-white/90 text-navy-900 backdrop-blur">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-        <Link href="/" className="flex items-center gap-2 text-lg font-bold tracking-tight">
-          <span className="grid h-8 w-8 place-items-center rounded-lg bg-gold-500 text-navy-900">OP</span>
-          <span>
-            Omni<span className="text-gold-400">Promote</span>
-          </span>
+        <Link href="/" dir="ltr" className="flex items-center gap-2 font-[family-name:var(--font-display)] text-2xl font-black tracking-tight">
+          <span className="blob h-7 w-7 bg-gold-500" />
+          <span>omnipromote</span>
         </Link>
         <nav className="flex flex-wrap items-center gap-1 text-sm sm:gap-2">
-          <Link href="/events" className="rounded-lg px-3 py-1.5 hover:bg-white/10">
+          <Link href="/events" className="rounded-full px-3 py-1.5 hover:bg-gold-100">
             {t("browse")}
           </Link>
-          <Link href="/spaces" className="rounded-lg px-3 py-1.5 hover:bg-white/10">
+          <Link href="/spaces" className="rounded-full px-3 py-1.5 hover:bg-gold-100">
             {t("spaces")}
           </Link>
-          <Link href="/influencers" className="rounded-lg px-3 py-1.5 hover:bg-white/10">
+          <Link href="/influencers" className="rounded-full px-3 py-1.5 hover:bg-gold-100">
             {t("influencers")}
           </Link>
           {profile ? (
             <>
-              <Link href="/dashboard" className="rounded-lg px-3 py-1.5 hover:bg-white/10">
+              <Link href="/dashboard" className="rounded-full px-3 py-1.5 hover:bg-gold-100">
                 {t("dashboard")}
               </Link>
               {profile.role === "admin" && (
-                <Link href="/admin" className="rounded-lg px-3 py-1.5 text-gold-300 hover:bg-white/10">
+                <Link href="/admin" className="rounded-full px-3 py-1.5 font-semibold underline decoration-gold-500 decoration-2 underline-offset-4 hover:bg-gold-100">
                   {t("admin")}
                 </Link>
               )}
               {["organizer", "media_owner", "agency"].includes(profile.role) && (
-                <Link href="/payouts" className="rounded-lg px-3 py-1.5 hover:bg-white/10">
+                <Link href="/payouts" className="rounded-full px-3 py-1.5 hover:bg-gold-100">
                   {t("payouts")}
                 </Link>
               )}
-              <Link href="/profile" className="rounded-lg px-3 py-1.5 hover:bg-white/10">
+              <Link href="/profile" className="rounded-full px-3 py-1.5 hover:bg-gold-100">
                 {t("profile")}
               </Link>
               <form action={signOut}>
-                <button className="rounded-lg px-3 py-1.5 text-white/80 hover:bg-white/10">{t("logout")}</button>
+                <button className="rounded-full px-3 py-1.5 text-navy-500 hover:bg-gold-100">{t("logout")}</button>
               </form>
             </>
           ) : (
             <>
-              <Link href="/login" className="rounded-lg px-3 py-1.5 hover:bg-white/10">
+              <Link href="/login" className="rounded-full px-3 py-1.5 hover:bg-gold-100">
                 {t("login")}
               </Link>
               <Link
                 href="/signup"
-                className="rounded-lg bg-gold-500 px-3 py-1.5 font-semibold text-navy-900 hover:bg-gold-400"
+                className="rounded-full bg-navy-900 px-4 py-1.5 font-semibold text-white hover:bg-navy-700"
               >
                 {t("signup")}
               </Link>

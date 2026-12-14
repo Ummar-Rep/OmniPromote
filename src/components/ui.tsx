@@ -1,20 +1,20 @@
 import type { ComponentProps, ReactNode } from "react";
 
 export const inputClass =
-  "w-full rounded-lg border border-navy-100 bg-white px-3 py-2 text-sm text-navy-900 shadow-sm outline-none transition focus:border-gold-500 focus:ring-2 focus:ring-gold-300/50";
+  "w-full rounded-xl border border-navy-200 bg-white px-3 py-2 text-sm text-navy-900 shadow-sm outline-none transition focus:border-navy-900 focus:ring-2 focus:ring-gold-400/60";
 
 export const buttonClass = {
   primary:
-    "inline-flex items-center justify-center gap-2 rounded-lg bg-gold-500 px-4 py-2 text-sm font-semibold text-navy-900 shadow-sm transition hover:bg-gold-400 disabled:opacity-60",
+    "inline-flex items-center justify-center gap-2 rounded-full bg-gold-500 px-5 py-2 text-sm font-semibold text-navy-900 transition hover:bg-gold-400 disabled:opacity-60",
   secondary:
-    "inline-flex items-center justify-center gap-2 rounded-lg border border-navy-200 bg-white px-4 py-2 text-sm font-semibold text-navy-800 transition hover:bg-navy-50 disabled:opacity-60",
-  dark: "inline-flex items-center justify-center gap-2 rounded-lg bg-navy-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-navy-800 disabled:opacity-60",
+    "inline-flex items-center justify-center gap-2 rounded-full border-2 border-navy-900 bg-white px-5 py-2 text-sm font-semibold text-navy-900 transition hover:bg-navy-50 disabled:opacity-60",
+  dark: "inline-flex items-center justify-center gap-2 rounded-full bg-navy-900 px-5 py-2 text-sm font-semibold text-white transition hover:bg-navy-700 disabled:opacity-60",
   danger:
-    "inline-flex items-center justify-center gap-2 rounded-lg border border-red-200 bg-white px-4 py-2 text-sm font-semibold text-red-700 transition hover:bg-red-50 disabled:opacity-60",
+    "inline-flex items-center justify-center gap-2 rounded-full border border-red-200 bg-white px-5 py-2 text-sm font-semibold text-red-700 transition hover:bg-red-50 disabled:opacity-60",
 };
 
 export function Card({ className = "", children }: { className?: string; children: ReactNode }) {
-  return <div className={`rounded-2xl border border-navy-100 bg-white p-6 shadow-sm ${className}`}>{children}</div>;
+  return <div className={`rounded-3xl border border-navy-100 bg-white p-6 ${className}`}>{children}</div>;
 }
 
 export function Field({
@@ -54,7 +54,7 @@ export function Select(props: ComponentProps<"select">) {
 
 const badgeTones = {
   gray: "bg-navy-50 text-navy-700",
-  gold: "bg-gold-100 text-gold-600",
+  gold: "bg-navy-900 text-gold-400",
   green: "bg-emerald-50 text-emerald-700",
   red: "bg-red-50 text-red-700",
   blue: "bg-sky-50 text-sky-700",
@@ -81,7 +81,7 @@ export function PageHeader({ title, subtitle, action }: { title: string; subtitl
   return (
     <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
       <div>
-        <h1 className="text-2xl font-bold text-navy-900 sm:text-3xl">{title}</h1>
+        <h1 className="text-3xl font-extrabold text-navy-900 sm:text-4xl">{title}</h1>
         {subtitle && <p className="mt-1 text-navy-500">{subtitle}</p>}
       </div>
       {action}

@@ -1,29 +1,52 @@
 @import "tailwindcss";
 
+/* Palette: butter yellow + white + ink black (the old navy/gold token names are kept so every page restyles at once). */
 @theme {
-  --color-navy-50: #f1f4f9;
-  --color-navy-100: #dde4f0;
-  --color-navy-200: #b9c6dd;
-  --color-navy-500: #3a5482;
-  --color-navy-700: #1a2f55;
-  --color-navy-800: #12244a;
-  --color-navy-900: #0b1a36;
-  --color-gold-100: #faf1d6;
-  --color-gold-300: #eccf7a;
-  --color-gold-400: #e0b84c;
-  --color-gold-500: #c9a227;
-  --color-gold-600: #a7841a;
+  --color-navy-50: #f6f5f0;
+  --color-navy-100: #eae8e0;
+  --color-navy-200: #d6d3c6;
+  --color-navy-500: #6b6a63;
+  --color-navy-700: #2e2e2b;
+  --color-navy-800: #1c1c1a;
+  --color-navy-900: #111111;
+  --color-gold-100: #fbf4d2;
+  --color-gold-300: #f4e39a;
+  --color-gold-400: #f0da78;
+  --color-gold-500: #ecd060;
+  --color-gold-600: #7a6200;
   --font-sans: var(--font-inter), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-latin), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
 }
 
 html[dir="rtl"] {
   --font-sans: var(--font-arabic), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-arabic), var(--font-display-latin), ui-sans-serif, system-ui, sans-serif;
 }
 
 body {
-  background: #f7f8fb;
-  color: #0b1a36;
+  background: #ffffff;
+  color: #111111;
   font-family: var(--font-sans);
+}
+
+h1,
+h2 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+/* Organic yellow blob used behind photos and section corners. */
+.blob {
+  border-radius: 62% 38% 46% 54% / 48% 56% 44% 52%;
+}
+
+/* Vertical oversized section word, like an editorial poster. */
+.side-word {
+  writing-mode: vertical-rl;
+  font-family: var(--font-display);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
 }
 
 @media print {
