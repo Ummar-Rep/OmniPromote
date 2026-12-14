@@ -58,9 +58,9 @@ export default async function InfluencerPage({
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
       <Flash error={error} />
-      <div className="rounded-3xl bg-navy-900 p-8 text-white">
+      <div className="rounded-[2rem] bg-gold-500 p-8 text-navy-900">
         <div className="flex flex-wrap items-center gap-6">
-          <div className="grid h-28 w-28 shrink-0 place-items-center overflow-hidden rounded-full bg-navy-700 text-4xl font-bold">
+          <div className="grid h-28 w-28 shrink-0 place-items-center overflow-hidden rounded-full bg-white text-4xl font-bold">
             {influencer.avatar_url ? (
               <img src={influencer.avatar_url} alt="" className="h-full w-full object-cover" />
             ) : (
@@ -75,32 +75,32 @@ export default async function InfluencerPage({
             <h1 className="text-3xl font-bold">
               <MaskedText text={influencer.name} />
             </h1>
-            <p className="text-sm text-navy-200">
+            <p className="text-sm text-navy-700">
               {t(`emirates.${influencer.emirate as "Dubai"}`)}
               {influencer.languages.length > 0 &&
                 ` · ${influencer.languages.map((l) => t(`languages.${l as "Arabic"}`)).join(", ")}`}
             </p>
-            <p className="text-sm text-navy-200">
-              {t("influencers.managedBy")}: <span className="font-medium text-white">{influencer.agency?.company_name}</span>{" "}
-              {influencer.agency?.verified && <span className="text-gold-300">✓ {t("common.verified")}</span>}
+            <p className="text-sm text-navy-700">
+              {t("influencers.managedBy")}: <span className="font-semibold text-navy-900">{influencer.agency?.company_name}</span>{" "}
+              {influencer.agency?.verified && <span className="text-navy-900">✓ {t("common.verified")}</span>}
             </p>
           </div>
           {isAgency && (
-            <Link href={`/dashboard/influencers/${influencer.id}`} className={buttonClass.primary}>
+            <Link href={`/dashboard/influencers/${influencer.id}`} className={buttonClass.dark}>
               {t("common.edit")}
             </Link>
           )}
         </div>
-        <dl className="mt-8 grid grid-cols-2 gap-4 border-t border-white/10 pt-6 sm:grid-cols-5">
+        <dl className="mt-8 grid grid-cols-2 gap-4 border-t border-navy-900/15 pt-6 sm:grid-cols-5">
           {reach.map((r) => (
             <div key={r.platform}>
-              <dt className="text-xs text-navy-200">{t(`platforms.${r.platform}`)}</dt>
+              <dt className="text-xs text-navy-700">{t(`platforms.${r.platform}`)}</dt>
               <dd className="text-2xl font-bold">{formatCompact(r.count, locale)}</dd>
             </div>
           ))}
           {influencer.engagement_rate !== null && (
             <div>
-              <dt className="text-xs text-navy-200">{t("influencerForm.engagement")}</dt>
+              <dt className="text-xs text-navy-700">{t("influencerForm.engagement")}</dt>
               <dd className="text-2xl font-bold">{formatNumber(influencer.engagement_rate, locale)}%</dd>
             </div>
           )}

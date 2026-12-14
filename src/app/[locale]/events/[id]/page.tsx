@@ -50,9 +50,9 @@ export default async function EventDetailPage({
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
       <Flash error={error} />
-      <div className="overflow-hidden rounded-3xl bg-navy-900 text-white">
+      <div className="overflow-hidden rounded-[2rem] bg-gold-500 text-navy-900">
         <div className="grid md:grid-cols-2">
-          <div className="aspect-[16/10] bg-navy-800 md:aspect-auto">
+          <div className="aspect-[16/10] bg-gold-300 md:aspect-auto">
             {event.cover_image_url && <img src={event.cover_image_url} alt="" className="h-full w-full object-cover" />}
           </div>
           <div className="flex flex-col gap-4 p-8">
@@ -65,14 +65,14 @@ export default async function EventDetailPage({
             </h1>
             <dl className="grid grid-cols-2 gap-4 text-sm">
               <div>
-                <dt className="text-navy-200">{t("event.dates")}</dt>
+                <dt className="text-navy-700">{t("event.dates")}</dt>
                 <dd className="font-medium">
                   {formatDate(event.start_date, locale)}
                   {event.end_date !== event.start_date && ` – ${formatDate(event.end_date, locale)}`}
                 </dd>
               </div>
               <div>
-                <dt className="text-navy-200">{t("event.venue")}</dt>
+                <dt className="text-navy-700">{t("event.venue")}</dt>
                 <dd className="font-medium">
                   {event.venue && <MaskedText text={event.venue} />}
                   {event.venue ? ", " : ""}
@@ -81,22 +81,22 @@ export default async function EventDetailPage({
               </div>
               {event.expected_attendance ? (
                 <div>
-                  <dt className="text-navy-200">{t("browse.minAttendance")}</dt>
+                  <dt className="text-navy-700">{t("browse.minAttendance")}</dt>
                   <dd className="font-medium">
                     {t("common.attendees", { count: formatNumber(event.expected_attendance, locale) })}
                   </dd>
                 </div>
               ) : null}
               <div>
-                <dt className="text-navy-200">{t("event.organizer")}</dt>
+                <dt className="text-navy-700">{t("event.organizer")}</dt>
                 <dd className="font-medium">
                   {event.organizer?.company_name}{" "}
-                  {event.organizer?.verified && <span className="text-gold-300">✓ {t("common.verified")}</span>}
+                  {event.organizer?.verified && <span className="text-navy-900">✓ {t("common.verified")}</span>}
                 </dd>
               </div>
             </dl>
             {isOwner && (
-              <Link href={`/dashboard/events/${event.id}`} className={`${buttonClass.primary} mt-auto self-start`}>
+              <Link href={`/dashboard/events/${event.id}`} className={`${buttonClass.dark} mt-auto self-start`}>
                 {t("common.edit")}
               </Link>
             )}

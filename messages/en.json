@@ -18,7 +18,7 @@
     "influencers": "Influencers"
   },
   "footer": {
-    "tagline": "The UAE marketplace for event sponsorship.",
+    "tagline": "The UAE marketplace for events, billboards and influencers.",
     "terms": "Terms of Service",
     "privacy": "Privacy Policy",
     "rights": "All rights reserved."
@@ -147,7 +147,9 @@
     "influencersTitle": "Influencer campaigns through trusted agencies",
     "influencersBody": "Find UAE influencers by niche, platform and audience. Send one brief, pay one invoice, and get proof the posts went live.",
     "influencersCta": "Find influencers",
-    "influencersAgencyCta": "List your influencers"
+    "influencersAgencyCta": "List your influencers",
+    "channelEventsTitle": "Event sponsorship",
+    "channelEventsBody": "Conferences, marathons, festivals and community events across the UAE. Sponsor the right audience and get proof your brand was seen."
   },
   "browse": {
     "title": "Events looking for sponsors",
