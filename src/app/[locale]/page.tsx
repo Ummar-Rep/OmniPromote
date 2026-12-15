@@ -53,9 +53,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     featured.push({ kind: "influencer", href: `/influencers/${influencer.id}`, title: influencer.name, body: pick(influencer, "bio", locale), image: influencer.avatar_url });
 
   const channels = [
-    { icon: <IconCalendar />, title: t("channelEventsTitle"), body: t("channelEventsBody"), href: "/events", cta: t("ctaSponsor"), owner: "/signup?role=organizer", ownerCta: t("ctaOrganizer") },
-    { icon: <IconBillboard />, title: t("spacesTitle"), body: t("spacesBody"), href: "/spaces", cta: t("spacesCta"), owner: "/signup?role=media_owner", ownerCta: t("spacesOwnerCta") },
-    { icon: <IconStar />, title: t("influencersTitle"), body: t("influencersBody"), href: "/influencers", cta: t("influencersCta"), owner: "/signup?role=agency", ownerCta: t("influencersAgencyCta") },
+    { icon: <IconCalendar />, count: events ?? 0, title: t("channelEventsTitle"), body: t("channelEventsBody"), href: "/events", cta: t("ctaSponsor"), owner: "/signup?role=organizer", ownerCta: t("ctaOrganizer") },
+    { icon: <IconBillboard />, count: spaces ?? 0, title: t("spacesTitle"), body: t("spacesBody"), href: "/spaces", cta: t("spacesCta"), owner: "/signup?role=media_owner", ownerCta: t("spacesOwnerCta") },
+    { icon: <IconStar />, count: influencers ?? 0, title: t("influencersTitle"), body: t("influencersBody"), href: "/influencers", cta: t("influencersCta"), owner: "/signup?role=agency", ownerCta: t("influencersAgencyCta") },
   ];
   const stats = [
     { value: String(events ?? 0), label: t("statsEvents") },
@@ -126,7 +126,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <div className="mt-12 grid gap-5 md:grid-cols-3">
             {channels.map((c) => (
               <div key={c.href} className="group flex flex-col rounded-3xl border border-gold-300 bg-gold-100 p-7 transition hover:-translate-y-1 hover:border-gold-500">
-                <span className="grid h-16 w-16 place-items-center rounded-2xl bg-gold-400 text-navy-900 transition group-hover:rotate-6">{c.icon}</span>
+                <div className="flex items-start justify-between gap-3">
+                  <span className="grid h-16 w-16 place-items-center rounded-2xl bg-gold-400 text-navy-900 transition group-hover:rotate-6">{c.icon}</span>
+                  <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-navy-800">{t("liveCount", { count: c.count })}</span>
+                </div>
                 <h3 className="mt-6 font-[family-name:var(--font-display)] text-xl font-bold">{c.title}</h3>
                 <p className="mt-3 flex-1 text-sm text-navy-700">{c.body}</p>
                 <div className="mt-6 flex flex-wrap items-center gap-3">

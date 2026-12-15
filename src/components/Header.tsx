@@ -17,14 +17,11 @@ export async function Header() {
           <span>omnipromote</span>
         </Link>
         <nav className="flex flex-wrap items-center gap-1 text-sm sm:gap-2">
-          <Link href="/events" className="rounded-full px-3 py-1.5 hover:bg-gold-100">
-            {t("browse")}
+          <Link href="/about" className="rounded-full px-3 py-1.5 hover:bg-gold-100">
+            {t("about")}
           </Link>
-          <Link href="/spaces" className="rounded-full px-3 py-1.5 hover:bg-gold-100">
-            {t("spaces")}
-          </Link>
-          <Link href="/influencers" className="rounded-full px-3 py-1.5 hover:bg-gold-100">
-            {t("influencers")}
+          <Link href="/services" className="rounded-full px-3 py-1.5 hover:bg-gold-100">
+            {t("services")}
           </Link>
           {profile ? (
             <>
