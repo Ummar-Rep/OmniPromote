@@ -72,7 +72,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   return (
     <>
-      {/* Hero: yellow, stacked type, black blob holding the three channels */}
+      {/* Hero: yellow, stacked type, white blob holding the three channels */}
       <section className="relative overflow-hidden bg-gold-400">
         <div className="blob pointer-events-none absolute -start-24 top-24 h-72 w-72 bg-gold-300/70" />
         <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 pb-24 pt-14 lg:grid-cols-[1.15fr_1fr] lg:pt-20">
@@ -90,13 +90,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             </div>
           </div>
           <div className="relative mx-auto aspect-square w-full max-w-md">
-            <div className="blob absolute inset-0 bg-navy-900" />
+            <div className="blob absolute inset-0 bg-white shadow-[0_30px_60px_-30px_rgba(17,17,17,0.25)]" />
             <div className="relative flex h-full flex-col justify-center gap-4 p-10">
               {channels.map((c, i) => (
                 <Link
                   key={c.href}
                   href={c.href}
-                  className={`flex items-center gap-4 rounded-3xl bg-white p-4 transition hover:-translate-y-0.5 ${i === 1 ? "ms-8" : i === 2 ? "ms-3" : ""}`}
+                  className={`flex items-center gap-4 rounded-3xl border border-gold-300 bg-gold-100 p-4 transition hover:-translate-y-0.5 ${i === 1 ? "ms-8" : i === 2 ? "ms-3" : ""}`}
                 >
                   <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-gold-400 text-navy-900">{c.icon}</span>
                   <span className="text-sm font-bold leading-snug text-navy-900">{c.title}</span>
@@ -107,33 +107,33 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
-      {/* Black services band, joined to the hero by a notch */}
-      <section className="relative bg-navy-900 text-white">
-        <svg viewBox="0 0 200 40" className="absolute -top-[39px] left-1/2 h-10 w-48 -translate-x-1/2 text-navy-900" aria-hidden>
+      {/* White services band, joined to the hero by a notch */}
+      <section className="relative bg-white text-navy-900">
+        <svg viewBox="0 0 200 40" className="absolute -top-[39px] left-1/2 h-10 w-48 -translate-x-1/2 text-white" aria-hidden>
           <path fill="currentColor" d="M0,40 C70,40 88,0 100,0 C112,0 130,40 200,40 Z" />
         </svg>
         <div className="mx-auto max-w-6xl px-4 py-20">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold-400">✦ {t("servicesEyebrow")}</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold-600">✦ {t("servicesEyebrow")}</p>
               <h2 className="mt-3 max-w-xl text-4xl font-bold leading-tight">
-                {t("servicesTitle")} <span className="text-gold-400">{t("servicesAccent")}</span>
+                {t("servicesTitle")} <span className="rounded-xl bg-gold-400 px-2">{t("servicesAccent")}</span>
               </h2>
             </div>
-            <p className="max-w-sm text-sm text-white/70">{t("servicesBody")}</p>
+            <p className="max-w-sm text-sm text-navy-500">{t("servicesBody")}</p>
           </div>
 
           <div className="mt-12 grid gap-5 md:grid-cols-3">
             {channels.map((c) => (
-              <div key={c.href} className="group flex flex-col rounded-3xl border border-white/10 bg-white/[0.04] p-7 transition hover:border-gold-400/60">
+              <div key={c.href} className="group flex flex-col rounded-3xl border border-gold-300 bg-gold-100 p-7 transition hover:-translate-y-1 hover:border-gold-500">
                 <span className="grid h-16 w-16 place-items-center rounded-2xl bg-gold-400 text-navy-900 transition group-hover:rotate-6">{c.icon}</span>
                 <h3 className="mt-6 font-[family-name:var(--font-display)] text-xl font-bold">{c.title}</h3>
-                <p className="mt-3 flex-1 text-sm text-white/70">{c.body}</p>
+                <p className="mt-3 flex-1 text-sm text-navy-700">{c.body}</p>
                 <div className="mt-6 flex flex-wrap items-center gap-3">
                   <Link href={c.href} className={buttonClass.primary}>
                     {c.cta}
                   </Link>
-                  <Link href={c.owner} className="text-sm font-semibold text-white/80 underline decoration-gold-400 underline-offset-4 hover:text-white">
+                  <Link href={c.owner} className="text-sm font-semibold text-navy-800 underline decoration-gold-500 decoration-2 underline-offset-4 hover:text-navy-900">
                     {c.ownerCta}
                   </Link>
                 </div>
@@ -144,25 +144,25 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <div className="mt-16 grid grid-cols-2 gap-6 sm:grid-cols-4">
             {stats.map((s) => (
               <div key={s.label} className="flex flex-col items-center text-center">
-                <span className="grid h-28 w-28 place-items-center rounded-full border-2 border-gold-400/70 font-[family-name:var(--font-display)] text-3xl font-black text-gold-400">
+                <span className="grid h-28 w-28 place-items-center rounded-full bg-gold-400 font-[family-name:var(--font-display)] text-3xl font-black text-navy-900">
                   {s.value}
                 </span>
-                <span className="mt-3 text-xs text-white/70">{s.label}</span>
+                <span className="mt-3 text-xs font-medium text-navy-500">{s.label}</span>
               </div>
             ))}
           </div>
 
-          <p className="mt-14 flex flex-wrap items-center justify-center gap-3 text-center text-sm text-white/80">
-            <span className="rounded-full bg-gold-400 px-3 py-0.5 text-xs font-bold text-navy-900">0%</span>
+          <p className="mt-14 flex flex-wrap items-center justify-center gap-3 rounded-full bg-gold-100 px-6 py-3 text-center text-sm text-navy-800">
+            <span className="rounded-full bg-gold-500 px-3 py-0.5 text-xs font-bold text-navy-900">0%</span>
             {t("foundingBanner")}
-            <Link href="/signup" className="font-semibold text-gold-400 underline underline-offset-4">
+            <Link href="/signup" className="font-semibold text-navy-900 underline decoration-gold-500 decoration-2 underline-offset-4">
               {t("offerCta")}
             </Link>
           </p>
         </div>
       </section>
 
-      {/* Featured listings: big mixed-weight heading, numbered black cards */}
+      {/* Featured listings: big mixed-weight heading, numbered white cards */}
       {featured.length > 0 && (
         <section className="relative overflow-hidden bg-gold-100 py-20">
           <div className="blob pointer-events-none absolute -end-16 top-10 h-48 w-48 bg-gold-400" />
@@ -175,23 +175,23 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 <Link
                   key={f.href}
                   href={f.href}
-                  className="group relative grid items-center gap-6 overflow-hidden rounded-[2rem] bg-navy-900 p-5 text-white transition hover:-translate-y-0.5 md:grid-cols-[18rem_1fr] md:p-6"
+                  className="group relative grid items-center gap-6 overflow-hidden rounded-[2rem] border border-gold-300 bg-white p-5 text-navy-900 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md md:grid-cols-[18rem_1fr] md:p-6"
                 >
-                  <div className="aspect-[4/3] overflow-hidden rounded-3xl bg-navy-800">
+                  <div className="aspect-[4/3] overflow-hidden rounded-3xl bg-gold-300">
                     {f.image && <img src={f.image} alt="" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy" />}
                   </div>
                   <div className="pe-16">
-                    <p className="text-xs font-semibold uppercase tracking-widest text-gold-400">{kindLabel[f.kind]}</p>
+                    <p className="text-xs font-semibold uppercase tracking-widest text-gold-600">{kindLabel[f.kind]}</p>
                     <h3 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-bold">{f.title}</h3>
-                    <p className="mt-3 line-clamp-3 text-sm text-white/70">{f.body}</p>
+                    <p className="mt-3 line-clamp-3 text-sm text-navy-500">{f.body}</p>
                     <span className="mt-5 inline-flex items-center gap-3 rounded-full bg-gold-400 py-1.5 pe-1.5 ps-4 text-sm font-semibold text-navy-900">
                       {t("viewDetails")}
-                      <span className="grid h-7 w-7 place-items-center rounded-full bg-navy-900 text-gold-400">
+                      <span className="grid h-7 w-7 place-items-center rounded-full bg-white text-navy-900">
                         <IconArrow />
                       </span>
                     </span>
                   </div>
-                  <span className="absolute end-6 top-4 font-[family-name:var(--font-display)] text-6xl font-black text-white/10">
+                  <span className="absolute end-6 top-4 font-[family-name:var(--font-display)] text-6xl font-black text-gold-400">
                     {i + 1}
                   </span>
                 </Link>
@@ -201,7 +201,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </section>
       )}
 
-      {/* How it works: oversized vertical word, black step cards */}
+      {/* How it works: oversized vertical word, yellow step cards */}
       <section id="how" className="mx-auto max-w-6xl px-4 py-20">
         <div className="flex gap-8">
           <span className="side-word hidden text-7xl text-navy-900 md:block">{t("howTitle")}</span>
@@ -209,15 +209,15 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <h2 className="mb-8 text-4xl font-black text-navy-900 md:hidden">{t("howTitle")}</h2>
             <div className="grid gap-6 md:grid-cols-2">
               {steps.map((s) => (
-                <div key={s.title} className="rounded-[2rem] bg-navy-900 p-7 text-white">
-                  <h3 className="mb-6 font-[family-name:var(--font-display)] text-xl font-bold text-gold-400">{s.title}</h3>
+                <div key={s.title} className="rounded-[2rem] bg-gold-400 p-7 text-navy-900">
+                  <h3 className="mb-6 font-[family-name:var(--font-display)] text-xl font-bold">{s.title}</h3>
                   <ol className="space-y-5">
                     {s.items.map((item, i) => (
                       <li key={i} className="flex gap-4">
-                        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gold-400 text-sm font-bold text-navy-900">
+                        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white text-sm font-bold text-navy-900">
                           {i + 1}
                         </span>
-                        <span className="pt-1 text-white/85">{item}</span>
+                        <span className="pt-1 text-navy-800">{item}</span>
                       </li>
                     ))}
                   </ol>
@@ -229,23 +229,23 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       </section>
 
       {/* FAQ */}
-      <section className="bg-navy-900 py-20 text-white">
+      <section className="bg-gold-100 py-20 text-navy-900">
         <div className="mx-auto grid max-w-6xl gap-12 px-4 lg:grid-cols-[1fr_1.4fr]">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold-400">✦ {t("faqEyebrow")}</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold-600">✦ {t("faqEyebrow")}</p>
             <h2 className="mt-3 text-4xl font-bold leading-tight">
-              {t("faqTitle")} <span className="text-gold-400">{t("faqAccent")}</span>
+              {t("faqTitle")} <span className="rounded-xl bg-gold-400 px-2">{t("faqAccent")}</span>
             </h2>
             <div className="blob mt-10 hidden h-40 w-40 bg-gold-400 lg:block" />
           </div>
           <div className="space-y-3">
             {faqs.map((f, i) => (
-              <details key={i} className="group rounded-2xl border border-white/10 bg-white/[0.04] p-5 open:border-gold-400/60" open={i === 0}>
+              <details key={i} className="group rounded-2xl border border-gold-300 bg-white p-5 open:border-gold-500" open={i === 0}>
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">
                   {f.q}
                   <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-gold-400 text-navy-900 transition group-open:rotate-45">+</span>
                 </summary>
-                <p className="mt-3 text-sm text-white/70">{f.a}</p>
+                <p className="mt-3 text-sm text-navy-500">{f.a}</p>
               </details>
             ))}
           </div>
@@ -255,7 +255,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       {/* Let's talk */}
       <section className="mx-auto max-w-6xl px-4 pt-20">
         <div className="relative overflow-hidden rounded-[2.5rem] bg-gold-400 px-8 py-14 sm:px-14">
-          <div className="blob pointer-events-none absolute -bottom-16 -end-10 h-56 w-56 bg-navy-900" />
+          <div className="blob pointer-events-none absolute -bottom-16 -end-10 h-56 w-56 bg-white/70" />
           <h2 className="relative text-5xl font-black text-navy-900 sm:text-7xl">{t("talkTitle")}</h2>
           <p className="relative mt-4 max-w-lg text-navy-800">{t("talkBody")}</p>
           <Link href="/signup" className={`${buttonClass.dark} relative mt-8 px-6 py-3 text-base`}>
