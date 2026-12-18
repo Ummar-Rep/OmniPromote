@@ -9,7 +9,22 @@ export async function Footer() {
         <p>
           <span className="font-[family-name:var(--font-display)] text-lg font-black text-navy-900">omnipromote</span> · {t("tagline")}
         </p>
-        <div className="flex gap-4">
+        <div className="flex flex-wrap gap-x-4 gap-y-2">
+          <Link href="/about" className="hover:text-navy-900">
+            {t("about")}
+          </Link>
+          <Link href="/services" className="hover:text-navy-900">
+            {t("services")}
+          </Link>
+          <Link href="/events" className="hover:text-navy-900">
+            {t("events")}
+          </Link>
+          <Link href="/spaces" className="hover:text-navy-900">
+            {t("spaces")}
+          </Link>
+          <Link href="/influencers" className="hover:text-navy-900">
+            {t("influencers")}
+          </Link>
           <Link href="/terms" className="hover:text-navy-900">
             {t("terms")}
           </Link>
