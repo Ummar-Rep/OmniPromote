@@ -49,6 +49,118 @@ h2 {
   letter-spacing: -0.03em;
 }
 
+/* ---------- Services: three big hand-drawn tabs with animated line illustrations ---------- */
+.sketch-border {
+  border-radius: 28px 34px 26px 38px / 36px 26px 34px 28px;
+}
+.svc-tab {
+  color: #111111;
+  transition: transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 300ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 300ms ease, opacity 300ms ease;
+}
+.svc-tab svg * {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.svc-tab .svc-fill { fill: #ffffff; transition: fill 400ms ease; }
+.svc-tab .svc-fill-soft { fill: transparent; transition: fill 400ms ease; }
+.svc-tab .svc-paper { fill: #ffffff; }
+.svc-tab .svc-text { font-family: var(--font-display); }
+
+/* every moving part is defined once, paused until the tab is active */
+.svc-tab .svc-marquee { animation: svc-marquee 7s linear infinite; }
+.svc-tab .svc-beam { animation: svc-beam 2.4s ease-in-out infinite; transform-origin: top center; }
+.svc-tab .svc-beam-2 { animation-delay: -1.2s; }
+.svc-tab .svc-confetti { animation: svc-confetti 2.6s ease-in infinite; }
+.svc-tab .svc-ads { animation: svc-ads 7.5s cubic-bezier(0.7, 0, 0.3, 1) infinite; }
+.svc-tab .svc-lamp-beam { animation: svc-blink 1.8s ease-in-out infinite; }
+.svc-tab .svc-cloud { animation: svc-drift 9s ease-in-out infinite alternate; }
+.svc-tab .svc-cloud-2 { animation-duration: 12s; animation-direction: alternate-reverse; }
+.svc-tab .svc-road { animation: svc-road 0.9s linear infinite; }
+.svc-tab .svc-car { animation: svc-car 4.5s linear infinite; }
+.svc-tab .svc-palm { animation: svc-sway 3s ease-in-out infinite alternate; transform-origin: left bottom; }
+.svc-tab .svc-window { animation: svc-blink 2.2s steps(2, jump-none) infinite; }
+.svc-tab .svc-float { animation: svc-float 2.4s ease-out infinite; }
+.svc-tab .svc-pop { animation: svc-pop 3.2s cubic-bezier(0.3, 1.4, 0.5, 1) infinite; }
+.svc-tab .svc-count { animation: svc-count 6s cubic-bezier(0.7, 0, 0.3, 1) infinite; }
+.svc-tab .svc-live { animation: svc-blink 1.2s ease-in-out infinite; }
+.svc-tab .svc-dash { animation: svc-road 1.4s linear infinite; }
+.svc-tab .svc-plane { animation: svc-bob 2s ease-in-out infinite alternate; }
+.svc-tab .d1 { animation-delay: -0.6s; }
+.svc-tab .d2 { animation-delay: -1.2s; }
+.svc-tab .d3 { animation-delay: -1.8s; }
+.svc-tab .svc-pop.d0 { animation-delay: -0.8s; }
+.svc-tab .svc-car { animation-delay: -2s; }
+
+.svc-tab:hover,
+.svc-tab:focus-visible {
+  transform: translateY(-6px) rotate(-0.6deg);
+  box-shadow: 10px 10px 0 0 var(--color-gold-400);
+  background-color: var(--color-gold-100);
+}
+.svc-tab:nth-child(2):hover,
+.svc-tab:nth-child(2):focus-visible { transform: translateY(-6px) rotate(0.6deg); }
+.svc-tab:hover .svc-fill,
+.svc-tab:focus-visible .svc-fill { fill: var(--color-gold-400); }
+.svc-tab:hover .svc-fill-soft,
+.svc-tab:focus-visible .svc-fill-soft { fill: rgba(240, 218, 120, 0.45); }
+.svc-tab .svc-go { transition: transform 300ms ease, background-color 300ms ease; }
+.svc-tab:hover .svc-go,
+.svc-tab:focus-visible .svc-go { background-color: #111111; color: #ffffff; transform: translateX(4px); }
+html[dir="rtl"] .svc-tab:hover .svc-go,
+html[dir="rtl"] .svc-tab:focus-visible .svc-go { transform: translateX(-4px); }
+
+@media (hover: hover) {
+  .svc-grid:hover .svc-tab:not(:hover) { opacity: 0.55; }
+  /* still drawing until the tab is hovered or focused */
+  .svc-tab:not(:hover):not(:focus-visible) svg * { animation-play-state: paused !important; }
+}
+/* touch screens have no hover: keep the illustrations alive */
+@media (hover: none) {
+  .svc-tab .svc-fill { fill: var(--color-gold-400); }
+  .svc-tab .svc-fill-soft { fill: rgba(240, 218, 120, 0.45); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .svc-tab svg * { animation: none !important; }
+  .svc-tab:hover, .svc-tab:focus-visible { transform: none; }
+}
+
+@keyframes svc-marquee { to { transform: translateX(-352px); } }
+@keyframes svc-beam { 0%, 100% { opacity: 0.35; transform: rotate(-4deg); } 50% { opacity: 1; transform: rotate(4deg); } }
+@keyframes svc-confetti {
+  0% { transform: translateY(-30px) rotate(0deg); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translateY(90px) rotate(260deg); opacity: 0; }
+}
+@keyframes svc-ads {
+  0%, 26% { transform: translateX(0); }
+  33%, 59% { transform: translateX(-160px); }
+  66%, 92% { transform: translateX(-320px); }
+  100% { transform: translateX(-480px); }
+}
+@keyframes svc-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+@keyframes svc-drift { from { transform: translateX(-12px); } to { transform: translateX(28px); } }
+@keyframes svc-road { to { stroke-dashoffset: -32; } }
+@keyframes svc-car { from { transform: translateX(-60px); } to { transform: translateX(420px); } }
+@keyframes svc-sway { from { transform: rotate(-3deg); } to { transform: rotate(4deg); } }
+@keyframes svc-float {
+  0% { transform: translateY(0) scale(0.6); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateY(-120px) translateX(10px) scale(1.1); opacity: 0; }
+}
+@keyframes svc-pop {
+  0%, 8% { transform: scale(0.4); opacity: 0; }
+  18%, 80% { transform: scale(1); opacity: 1; }
+  92%, 100% { transform: scale(0.4); opacity: 0; }
+}
+@keyframes svc-count {
+  0%, 18% { transform: translateY(0); }
+  25%, 43% { transform: translateY(-18px); }
+  50%, 68% { transform: translateY(-36px); }
+  75%, 93% { transform: translateY(-54px); }
+  100% { transform: translateY(-72px); }
+}
+@keyframes svc-bob { from { transform: translate(0, 0) rotate(0deg); } to { transform: translate(-6px, 6px) rotate(-6deg); } }
+
 @media print {
   .no-print { display: none !important; }
   body { background: white; }

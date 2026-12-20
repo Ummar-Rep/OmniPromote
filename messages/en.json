@@ -754,6 +754,17 @@
     "included4Body": "Raise a concern within 7 days and our team steps in.",
     "ctaTitle": "Not sure where to start?",
     "ctaBody": "Create a free account and browse every listing. It takes two minutes.",
-    "ctaButton": "Create a free account"
+    "ctaButton": "Create a free account",
+    "eventsShort": "Put your brand at conferences, marathons and festivals.",
+    "spacesShort": "Book billboards and digital screens on a live map.",
+    "influencersShort": "Reach real audiences through trusted UAE creators.",
+    "browse": "Browse",
+    "hoverHint": "Hover over a service to see it come alive",
+    "detailsTitle": "How each service works",
+    "illoBrand": "YOUR BRAND",
+    "illoAd1": "YOUR AD HERE",
+    "illoAd2": "50% OFF",
+    "illoAd3": "NEW IN DUBAI",
+    "illoLive": "LIVE"
   }
 }
