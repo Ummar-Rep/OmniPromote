@@ -13,7 +13,11 @@ export async function Header() {
     <header className="no-print sticky top-0 z-40 border-b border-navy-100 bg-white/90 text-navy-900 backdrop-blur">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
         <Link href="/" dir="ltr" className="flex items-center gap-2 font-[family-name:var(--font-display)] text-2xl font-black tracking-tight">
-          <span className="blob h-7 w-7 bg-gold-500" />
+          <svg viewBox="0 0 5 5" className="h-7 w-7" shapeRendering="crispEdges" aria-hidden>
+            {[[1,0],[2,0],[3,0],[0,1],[2,1],[4,1],[0,2],[1,2],[3,2],[4,2],[0,3],[2,3],[4,3],[1,4],[2,4],[3,4]].map(([x, y]) => (
+              <rect key={`${x}${y}`} x={x} y={y} width="1" height="1" fill={(x + y) % 2 ? "#111111" : "#ecd060"} />
+            ))}
+          </svg>
           <span>omnipromote</span>
         </Link>
         <nav className="flex flex-wrap items-center gap-1 text-sm sm:gap-2">

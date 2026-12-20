@@ -1,7 +1,7 @@
 import type { Locale } from "@/i18n/routing";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Inter, IBM_Plex_Sans_Arabic, Outfit } from "next/font/google";
+import { Inter, IBM_Plex_Sans_Arabic, Outfit, Silkscreen } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
@@ -10,6 +10,7 @@ import { Footer } from "@/components/Footer";
 import "../globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const pixel = Silkscreen({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-pixel-latin" });
 const display = Outfit({ subsets: ["latin"], weight: ["600", "700", "800", "900"], variable: "--font-display-latin" });
 const arabic = IBM_Plex_Sans_Arabic({
   subsets: ["arabic"],
@@ -39,7 +40,7 @@ export default async function LocaleLayout({
   setRequestLocale(locale as Locale);
 
   return (
-    <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} className={`${inter.variable} ${arabic.variable} ${display.variable}`}>
+    <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} className={`${inter.variable} ${arabic.variable} ${display.variable} ${pixel.variable}`}>
       <body className="flex min-h-screen flex-col antialiased">
         <NextIntlClientProvider>
           <Header />

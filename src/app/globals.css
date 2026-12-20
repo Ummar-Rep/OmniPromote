@@ -16,6 +16,7 @@
   --color-gold-600: #7a6200;
   --font-sans: var(--font-inter), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-display-latin), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
+  --font-pixel: var(--font-pixel-latin), ui-monospace, monospace;
 }
 
 html[dir="rtl"] {

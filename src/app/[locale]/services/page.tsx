@@ -112,7 +112,7 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
                 className="svc-tab sketch-border group flex flex-col border-[2.5px] border-navy-900 p-5 outline-none"
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-[family-name:var(--font-display)] text-sm font-black text-navy-500">0{i + 1}</span>
+                  <span className="font-pixel text-sm text-navy-700">[0{i + 1}/03]</span>
                   <span className="rounded-full border border-navy-900 px-2.5 py-0.5 text-xs font-semibold">{tab.count}</span>
                 </div>
                 <div className="mt-3 aspect-[400/260] w-full" dir="ltr">

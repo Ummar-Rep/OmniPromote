@@ -75,9 +75,15 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       {/* Hero: yellow, stacked type, white blob holding the three channels */}
       <section className="relative overflow-hidden bg-gold-400">
         <div className="blob pointer-events-none absolute -start-24 top-24 h-72 w-72 bg-gold-300/70" />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 pb-24 pt-14 lg:grid-cols-[1.15fr_1fr] lg:pt-20">
+        <div aria-hidden dir="ltr" className="pointer-events-none absolute inset-x-0 bottom-6 select-none font-pixel font-bold uppercase leading-[0.8] text-white">
+          <div className="mx-auto max-w-6xl px-4">
+            <div className="text-[18vw] lg:text-[11.5rem]">Omni</div>
+            <div className="-mt-[2vw] text-end text-[18vw] lg:-mt-6 lg:text-[11.5rem]">Promote</div>
+          </div>
+        </div>
+        <div className="relative mx-auto grid max-w-6xl items-start gap-12 px-4 pb-[34vw] pt-14 lg:grid-cols-[1.15fr_1fr] lg:pb-80 lg:pt-20">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.35em] text-navy-900">{t("heroEyebrow")}</p>
+            <p className="flex items-center gap-4 text-sm font-semibold uppercase tracking-[0.35em] text-navy-900"><span className="font-pixel tracking-normal">[1/3]</span> {t("heroEyebrow")}</p>
             <h1 className="mt-5 text-5xl font-black uppercase leading-[0.95] text-navy-900 sm:text-7xl">{t("title")}</h1>
             <p className="mt-6 max-w-xl text-lg text-navy-800">{t("subtitle")}</p>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -147,7 +153,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <div className="mt-16 grid grid-cols-2 gap-6 sm:grid-cols-4">
             {stats.map((s) => (
               <div key={s.label} className="flex flex-col items-center text-center">
-                <span className="grid h-28 w-28 place-items-center rounded-full bg-gold-400 font-[family-name:var(--font-display)] text-3xl font-black text-navy-900">
+                <span className="grid h-28 w-28 place-items-center rounded-full bg-gold-400 font-pixel text-4xl font-bold text-navy-900">
                   {s.value}
                 </span>
                 <span className="mt-3 text-xs font-medium text-navy-500">{s.label}</span>
