@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import type { Locale } from "@/i18n/routing";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -25,9 +26,10 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
     supabase.from("influencers").select("id", { count: "exact", head: true }).eq("status", "published"),
   ]);
   const tabs = [
-    { id: "events", href: "/events", title: t("eventsTitle"), short: t("eventsShort"), count: tHome("liveCount", { count: events ?? 0 }), art: <EventIllustration brand={t("illoBrand")} /> },
+    { id: "events", colors: { "--ac": "#ffb48a", "--soft": "#fff3ea", "--strong": "#ff9461" }, href: "/events", title: t("eventsTitle"), short: t("eventsShort"), count: tHome("liveCount", { count: events ?? 0 }), art: <EventIllustration brand={t("illoBrand")} /> },
     {
       id: "spaces",
+      colors: { "--ac": "#7fd6a8", "--soft": "#e9f8f0", "--strong": "#45bf81" },
       href: "/spaces",
       title: t("spacesTitle"),
       short: t("spacesShort"),
@@ -36,6 +38,7 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
     },
     {
       id: "influencers",
+      colors: { "--ac": "#b9a6ff", "--soft": "#f1edff", "--strong": "#9479ff" },
       href: "/influencers",
       title: t("influencersTitle"),
       short: t("influencersShort"),
@@ -105,7 +108,8 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
               <Link
                 key={tab.id}
                 href={tab.href}
-                className="svc-tab sketch-border group flex flex-col border-[2.5px] border-navy-900 bg-white p-5 outline-none"
+                style={tab.colors as CSSProperties}
+                className="svc-tab sketch-border group flex flex-col border-[2.5px] border-navy-900 p-5 outline-none"
               >
                 <div className="flex items-center justify-between">
                   <span className="font-[family-name:var(--font-display)] text-sm font-black text-navy-500">0{i + 1}</span>
@@ -114,7 +118,9 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
                 <div className="mt-3 aspect-[400/260] w-full" dir="ltr">
                   {tab.art}
                 </div>
-                <h2 className="mt-5 text-2xl font-black leading-tight text-navy-900">{tab.title}</h2>
+                <h2 className="mt-5 text-2xl font-black leading-tight text-navy-900">
+                  <span className="svc-title">{tab.title}</span>
+                </h2>
                 <p className="mt-2 flex-1 text-sm text-navy-500">{tab.short}</p>
                 <span className="svc-go mt-5 inline-flex w-fit items-center gap-2 rounded-full bg-gold-400 px-4 py-2 text-sm font-semibold text-navy-900">
                   {t("browse")} <IconArrow />

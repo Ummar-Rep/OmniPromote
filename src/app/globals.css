@@ -61,8 +61,22 @@ h2 {
   transform-box: fill-box;
   transform-origin: center;
 }
-.svc-tab .svc-fill { fill: #ffffff; transition: fill 400ms ease; }
-.svc-tab .svc-fill-soft { fill: transparent; transition: fill 400ms ease; }
+.svc-tab {
+  /* each tab sets its own pastel via --ac / --soft / --strong */
+  --ac: var(--color-gold-400);
+  --soft: var(--color-gold-100);
+  --strong: var(--color-gold-500);
+  background-color: var(--soft);
+}
+.svc-tab .svc-fill { fill: var(--ac); transition: fill 400ms ease; }
+.svc-tab .svc-fill-soft { fill: color-mix(in srgb, var(--ac) 40%, transparent); transition: fill 400ms ease; }
+.svc-tab .svc-title {
+  text-decoration: underline;
+  text-decoration-color: var(--ac);
+  text-decoration-thickness: 6px;
+  text-underline-offset: 6px;
+  text-decoration-skip-ink: none;
+}
 .svc-tab .svc-paper { fill: #ffffff; }
 .svc-tab .svc-text { font-family: var(--font-display); }
 
@@ -94,15 +108,14 @@ h2 {
 .svc-tab:hover,
 .svc-tab:focus-visible {
   transform: translateY(-6px) rotate(-0.6deg);
-  box-shadow: 10px 10px 0 0 var(--color-gold-400);
-  background-color: var(--color-gold-100);
+  box-shadow: 10px 10px 0 0 var(--strong);
 }
 .svc-tab:nth-child(2):hover,
 .svc-tab:nth-child(2):focus-visible { transform: translateY(-6px) rotate(0.6deg); }
 .svc-tab:hover .svc-fill,
-.svc-tab:focus-visible .svc-fill { fill: var(--color-gold-400); }
+.svc-tab:focus-visible .svc-fill { fill: var(--strong); }
 .svc-tab:hover .svc-fill-soft,
-.svc-tab:focus-visible .svc-fill-soft { fill: rgba(240, 218, 120, 0.45); }
+.svc-tab:focus-visible .svc-fill-soft { fill: color-mix(in srgb, var(--strong) 45%, transparent); }
 .svc-tab .svc-go { transition: transform 300ms ease, background-color 300ms ease; }
 .svc-tab:hover .svc-go,
 .svc-tab:focus-visible .svc-go { background-color: #111111; color: #ffffff; transform: translateX(4px); }
@@ -115,10 +128,6 @@ html[dir="rtl"] .svc-tab:focus-visible .svc-go { transform: translateX(-4px); }
   .svc-tab:not(:hover):not(:focus-visible) svg * { animation-play-state: paused !important; }
 }
 /* touch screens have no hover: keep the illustrations alive */
-@media (hover: none) {
-  .svc-tab .svc-fill { fill: var(--color-gold-400); }
-  .svc-tab .svc-fill-soft { fill: rgba(240, 218, 120, 0.45); }
-}
 @media (prefers-reduced-motion: reduce) {
   .svc-tab svg * { animation: none !important; }
   .svc-tab:hover, .svc-tab:focus-visible { transform: none; }
