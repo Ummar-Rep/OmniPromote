@@ -17,7 +17,8 @@
     "spaces": "Billboards & screens",
     "influencers": "Influencers",
     "about": "About",
-    "services": "Services"
+    "services": "Services",
+    "home": "Home"
   },
   "footer": {
     "tagline": "The UAE marketplace for events, billboards and influencers.",
@@ -187,7 +188,11 @@
     "talkTitle": "Let's talk",
     "talkBody": "Tell us what you want to promote, or list what you offer. It's free to join and takes two minutes.",
     "talkCta": "Create a free account",
-    "liveCount": "{count} live listings"
+    "liveCount": "{count} live listings",
+    "heroStatLabel": "Emirates",
+    "heroStatBody": "Listings in every emirate, one VAT invoice, and payment held until proof.",
+    "heroSideNote": "From one school event to a city-wide campaign, we connect brands with the right audience.",
+    "scrollHint": "Scroll to explore"
   },
   "browse": {
     "title": "Events looking for sponsors",

@@ -21,12 +21,17 @@ export async function Header() {
           <span>omnipromote</span>
         </Link>
         <nav className="flex flex-wrap items-center gap-1 text-sm sm:gap-2">
-          <Link href="/about" className="rounded-full px-3 py-1.5 hover:bg-gold-100">
-            {t("about")}
-          </Link>
-          <Link href="/services" className="rounded-full px-3 py-1.5 hover:bg-gold-100">
-            {t("services")}
-          </Link>
+          <div className="flex items-center gap-1 rounded-xl bg-navy-50 p-1">
+            <Link href="/" className="rounded-lg px-3 py-1.5 hover:bg-white">
+              {t("home")}
+            </Link>
+            <Link href="/about" className="rounded-lg px-3 py-1.5 hover:bg-white">
+              {t("about")}
+            </Link>
+            <Link href="/services" className="rounded-lg px-3 py-1.5 hover:bg-white">
+              {t("services")}
+            </Link>
+          </div>
           {profile ? (
             <>
               <Link href="/dashboard" className="rounded-full px-3 py-1.5 hover:bg-gold-100">

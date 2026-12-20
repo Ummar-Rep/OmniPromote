@@ -4,7 +4,10 @@ import { Link } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { pick } from "@/lib/format";
 import { buttonClass } from "@/components/ui";
+import type { CSSProperties } from "react";
 import { IconArrow, IconBillboard, IconCalendar, IconStar } from "@/components/Icons";
+import { BillboardIllustration } from "@/components/ServiceIllustrations";
+import { PixelArrowUp, PixelHeart, PixelMail, PixelMouse, PixelSmiley, PixelStar } from "@/components/PixelArt";
 
 type Featured = { kind: "event" | "space" | "influencer"; href: string; title: string; body: string; image: string | null };
 
@@ -12,6 +15,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   setRequestLocale(locale as Locale);
   const t = await getTranslations("home");
+  const ts = await getTranslations("services");
   const supabase = await createClient();
 
   const today = new Date().toISOString().slice(0, 10);
@@ -67,47 +71,115 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     { title: t("forOrganizers"), items: [t("org1"), t("org2"), t("org3"), t("org4")] },
     { title: t("forSponsors"), items: [t("sp1"), t("sp2"), t("sp3"), t("sp4")] },
   ];
+  const headline = t("title").split(" ");
   const faqs = [1, 2, 3, 4, 5].map((n) => ({ q: t(`faq${n}q` as "faq1q"), a: t(`faq${n}a` as "faq1a") }));
   const kindLabel = { event: t("typeEvent"), space: t("typeSpace"), influencer: t("typeInfluencer") };
 
   return (
     <>
-      {/* Hero: yellow, stacked type, white blob holding the three channels */}
-      <section className="relative overflow-hidden bg-gold-400">
-        <div className="blob pointer-events-none absolute -start-24 top-24 h-72 w-72 bg-gold-300/70" />
-        <div aria-hidden dir="ltr" className="pointer-events-none absolute inset-x-0 bottom-6 select-none font-pixel font-bold uppercase leading-[0.8] text-white">
-          <div className="mx-auto max-w-6xl px-4">
-            <div className="text-[18vw] lg:text-[11.5rem]">Omni</div>
-            <div className="-mt-[2vw] text-end text-[18vw] lg:-mt-6 lg:text-[11.5rem]">Promote</div>
-          </div>
-        </div>
-        <div className="relative mx-auto grid max-w-6xl items-start gap-12 px-4 pb-[34vw] pt-14 lg:grid-cols-[1.15fr_1fr] lg:pb-80 lg:pt-20">
-          <div>
-            <p className="flex items-center gap-4 text-sm font-semibold uppercase tracking-[0.35em] text-navy-900"><span className="font-pixel tracking-normal">[1/3]</span> {t("heroEyebrow")}</p>
-            <h1 className="mt-5 text-5xl font-black uppercase leading-[0.95] text-navy-900 sm:text-7xl">{t("title")}</h1>
-            <p className="mt-6 max-w-xl text-lg text-navy-800">{t("subtitle")}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/events" className={`${buttonClass.dark} px-6 py-3 text-base`}>
-                {t("ctaSponsor")} <IconArrow />
-              </Link>
-              <Link href="/signup?role=organizer" className={`${buttonClass.secondary} bg-transparent px-6 py-3 text-base`}>
-                {t("ctaOrganizer")}
-              </Link>
+      {/* Hero: pixel layout. Framed yellow panel, staggered headline, live billboard centrepiece, giant pixel wordmark */}
+      <section className="bg-white px-2 pt-2 sm:px-3 sm:pt-3">
+        <div className="relative overflow-hidden rounded-[2rem] bg-gold-400 sm:rounded-[2.5rem]">
+          <div
+            className="pointer-events-none absolute inset-0 opacity-30"
+            style={{ backgroundImage: "linear-gradient(#ffffff55 1px, transparent 1px), linear-gradient(90deg, #ffffff55 1px, transparent 1px)", backgroundSize: "32px 32px" }}
+          />
+          <div className="relative mx-auto grid max-w-7xl grid-cols-1 gap-x-6 px-5 pb-16 pt-10 sm:px-8 lg:grid-cols-12 lg:pb-20 lg:pt-14">
+            {/* headline */}
+            <div className="lg:col-span-5 lg:col-start-1 lg:row-start-1">
+              <span className="font-pixel text-sm text-navy-800">[1/3]</span>
+              <h1 className="mt-3 font-[family-name:var(--font-display)] text-[2.6rem] font-semibold uppercase leading-[0.95] tracking-tight text-navy-900 sm:text-6xl lg:text-[3.6rem]">
+                {headline.map((w, i) => (
+                  <span key={i} className={`block ${["ps-[22%]", "", "ps-[12%]", ""][i % 4]}`}>
+                    {i === 2 && <span className="me-3 inline-block h-2.5 w-2.5 translate-y-[-0.2em] bg-navy-900 align-middle" />}
+                    {w}
+                  </span>
+                ))}
+              </h1>
+            </div>
+
+            {/* centrepiece: a live billboard screen with pixel stickers floating around it */}
+            <div className="relative z-10 mx-auto mt-10 w-full max-w-md lg:col-span-5 lg:col-start-5 lg:row-span-3 lg:row-start-1 lg:mt-10 lg:max-w-none xl:-me-8 xl:ms-6">
+              <PixelMail className="px-bob absolute -end-2 -top-4 z-20 w-14 rotate-12 sm:w-16" />
+              <PixelSmiley className="px-bob px-bob-2 absolute -start-4 top-10 z-20 w-11 -rotate-12 sm:w-12" />
+              <PixelHeart className="px-bob px-bob-3 absolute -bottom-2 end-8 z-20 w-10" />
+              <PixelStar className="px-bob px-bob-2 absolute -start-2 bottom-16 z-20 w-10" />
+              <div className="svc-tab svc-always -rotate-3 rounded-[2rem] border-[3px] border-navy-900 bg-white p-4 shadow-[12px_12px_0_0_#111111]" style={{ "--ac": "#ecd060", "--soft": "#ffffff", "--strong": "#ecd060" } as CSSProperties}>
+                <div className="flex items-center gap-1.5 pb-3">
+                  <span className="h-2.5 w-2.5 rounded-full bg-navy-900" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-gold-500" />
+                  <span className="h-2.5 w-2.5 rounded-full border-2 border-navy-900" />
+                  <span className="ms-auto font-pixel text-[10px] text-navy-500">LIVE · DXB</span>
+                </div>
+                <div className="aspect-[400/260] rounded-2xl border-2 border-navy-900 bg-gold-100 p-2" dir="ltr">
+                  <BillboardIllustration ads={[ts("illoAd1"), ts("illoAd2"), ts("illoAd3")]} />
+                </div>
+                <div className="mt-3 grid grid-cols-3 gap-2">
+                  {channels.map((c) => (
+                    <Link key={c.href} href={c.href} className="grid place-items-center rounded-xl border-2 border-navy-900 bg-gold-400 py-2 text-navy-900 transition hover:bg-gold-500" aria-label={c.title}>
+                      {c.icon}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* stat */}
+            <div className="mt-10 lg:col-span-3 lg:col-start-10 lg:row-start-1 lg:mt-4 lg:text-end">
+              <div className="flex items-end gap-3 lg:justify-end">
+                <PixelArrowUp className="mb-2 w-7 text-navy-900" />
+                <span className="font-pixel text-7xl font-bold leading-none text-navy-900">7</span>
+                <span className="pb-1 font-[family-name:var(--font-display)] text-2xl font-semibold uppercase text-navy-800">{t("heroStatLabel")}</span>
+              </div>
+              <p className="mt-3 text-sm text-navy-800 lg:ms-auto lg:max-w-[16rem]">{t("heroStatBody")}</p>
+            </div>
+
+            {/* channel rail */}
+            <div className="hidden lg:col-start-12 lg:row-start-2 lg:flex lg:justify-end">
+              <div className="flex flex-col gap-2 rounded-2xl bg-white/50 p-2 backdrop-blur">
+                {channels.map((c) => (
+                  <Link key={c.href} href={c.href} className="grid h-11 w-11 place-items-center rounded-xl text-navy-900 transition hover:bg-white" aria-label={c.title}>
+                    {c.icon}
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            {/* giant word 1 */}
+            <div aria-hidden dir="ltr" className="pointer-events-none order-first mt-2 select-none font-pixel text-[24vw] font-bold uppercase leading-[0.8] text-white lg:order-none lg:col-span-8 lg:col-start-1 lg:row-start-2 lg:-mt-2 lg:self-end lg:text-[10.5rem] rtl:text-right">
+              <span className="hidden lg:inline">Omni</span>
+            </div>
+            <div aria-hidden dir="ltr" className="pointer-events-none mt-10 select-none font-pixel text-[24vw] font-bold uppercase leading-[0.8] text-white lg:hidden">
+              Omni
+            </div>
+
+            {/* subtitle + CTAs */}
+            <div className="mt-6 lg:col-span-5 lg:col-start-1 lg:row-start-3 lg:mt-8">
+              <p className="max-w-md text-base text-navy-800">{t("subtitle")}</p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Link href="/events" className={`${buttonClass.dark} rounded-xl px-6 py-3 text-base`}>
+                  {t("ctaSponsor")} <IconArrow />
+                </Link>
+                <Link href="/signup?role=organizer" className="inline-flex items-center rounded-xl bg-white/60 px-6 py-3 text-base font-semibold text-navy-900 transition hover:bg-white">
+                  {t("ctaOrganizer")}
+                </Link>
+              </div>
+            </div>
+
+            {/* side note */}
+            <p className="mt-8 text-sm text-navy-800 lg:col-span-3 lg:col-start-10 lg:row-start-3 lg:mt-10 lg:self-start lg:text-end">{t("heroSideNote")}</p>
+
+            {/* giant word 2 */}
+            <div aria-hidden dir="ltr" className="pointer-events-none mt-4 select-none text-end font-pixel text-[14.5vw] font-bold uppercase leading-[0.8] text-white lg:col-span-7 lg:col-start-6 lg:row-start-4 lg:-mt-6 lg:text-[7.4rem]">
+              Promote
             </div>
           </div>
-          <div className="relative mx-auto aspect-square w-full max-w-md">
-            <div className="blob absolute inset-0 bg-white shadow-[0_30px_60px_-30px_rgba(17,17,17,0.25)]" />
-            <div className="relative flex h-full flex-col justify-center gap-4 p-10">
-              {channels.map((c, i) => (
-                <Link
-                  key={c.href}
-                  href={c.href}
-                  className={`flex items-center gap-4 rounded-3xl border border-gold-300 bg-gold-100 p-4 transition hover:-translate-y-0.5 ${i === 1 ? "ms-8" : i === 2 ? "ms-3" : ""}`}
-                >
-                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-gold-400 text-navy-900">{c.icon}</span>
-                  <span className="text-sm font-bold leading-snug text-navy-900">{c.title}</span>
-                </Link>
-              ))}
+
+          {/* scroll notch */}
+          <div className="absolute bottom-0 left-1/2 z-20 hidden -translate-x-1/2 lg:block">
+            <div className="flex flex-col items-center gap-1 rounded-t-[2rem] bg-white px-10 pb-2 pt-3 text-[11px] whitespace-nowrap text-navy-500">
+              <PixelMouse className="w-3.5 text-navy-500" />
+              {t("scrollHint")}
             </div>
           </div>
         </div>

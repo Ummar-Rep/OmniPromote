@@ -126,7 +126,7 @@ html[dir="rtl"] .svc-tab:focus-visible .svc-go { transform: translateX(-4px); }
 @media (hover: hover) {
   .svc-grid:hover .svc-tab:not(:hover) { opacity: 0.55; }
   /* still drawing until the tab is hovered or focused */
-  .svc-tab:not(:hover):not(:focus-visible) svg * { animation-play-state: paused !important; }
+  .svc-tab:not(:hover):not(:focus-visible):not(.svc-always) svg * { animation-play-state: paused !important; }
 }
 /* touch screens have no hover: keep the illustrations alive */
 @media (prefers-reduced-motion: reduce) {
@@ -170,6 +170,14 @@ html[dir="rtl"] .svc-tab:focus-visible .svc-go { transform: translateX(-4px); }
   100% { transform: translateY(-72px); }
 }
 @keyframes svc-bob { from { transform: translate(0, 0) rotate(0deg); } to { transform: translate(-6px, 6px) rotate(-6deg); } }
+
+.svc-always.svc-tab:hover,
+.svc-always.svc-tab:focus-visible { transform: rotate(-3deg); box-shadow: 12px 12px 0 0 #111111; }
+.px-bob { animation: px-bob 2.6s steps(4, end) infinite alternate; }
+.px-bob-2 { animation-duration: 3.2s; animation-delay: -1s; }
+.px-bob-3 { animation-duration: 2.2s; animation-delay: -0.5s; }
+@keyframes px-bob { from { translate: 0 0; } to { translate: 0 -10px; } }
+@media (prefers-reduced-motion: reduce) { .px-bob { animation: none; } }
 
 @media print {
   .no-print { display: none !important; }
