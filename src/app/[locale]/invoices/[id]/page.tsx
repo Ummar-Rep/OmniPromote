@@ -39,9 +39,9 @@ export default async function InvoicePage({ params }: { params: Promise<{ locale
       <div className="mb-4 flex justify-end">
         <PrintButton label={t("print")} />
       </div>
-      <div className="relative rounded-2xl border border-navy-100 bg-white p-10 shadow-sm print:border-0 print:shadow-none">
+      <div className="relative rounded-2xl border-2 border-navy-900 bg-white p-10 print:border-0 print:shadow-none">
         {invoice.paid_at && (
-          <span className="absolute end-10 top-10 rotate-[-8deg] rounded-lg border-4 border-emerald-600 px-4 py-1 text-xl font-black text-emerald-600">
+          <span className="absolute end-10 top-10 rotate-[-8deg] rounded-lg border-4 border-navy-900 bg-gold-500 px-4 py-1 text-xl font-black text-navy-900">
             {t("paid")}
           </span>
         )}

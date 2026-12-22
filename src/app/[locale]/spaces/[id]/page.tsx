@@ -58,9 +58,9 @@ export default async function SpaceDetailPage({
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
       <Flash error={error} />
-      <div className="overflow-hidden rounded-[2rem] bg-gold-500 text-navy-900">
+      <div className="px-shadow-lg overflow-hidden rounded-[2rem] border-2 border-navy-900 bg-gold-500 text-navy-900">
         <div className="grid md:grid-cols-2">
-          <div className="aspect-[16/10] bg-gold-300 md:aspect-auto">
+          <div className="aspect-[16/10] border-b-2 border-navy-900 bg-gold-100 md:aspect-auto md:border-b-0 md:border-e-2">
             {space.cover_image_url && <img src={space.cover_image_url} alt="" className="h-full w-full object-cover" />}
           </div>
           <div className="flex flex-col gap-4 p-8">
@@ -70,7 +70,7 @@ export default async function SpaceDetailPage({
               {space.illuminated && <Badge>{t("spaces.illuminated")}</Badge>}
               {space.status !== "published" && <Badge>{t(`eventStatus.${space.status}`)}</Badge>}
             </div>
-            <h1 className="text-3xl font-bold leading-tight">
+            <h1 className="font-[family-name:var(--font-display)] text-3xl font-semibold uppercase leading-tight">
               <MaskedText text={pick(space, "title", locale)} />
             </h1>
             <dl className="grid grid-cols-2 gap-4 text-sm">

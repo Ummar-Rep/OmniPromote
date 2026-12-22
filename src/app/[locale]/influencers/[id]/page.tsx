@@ -58,9 +58,9 @@ export default async function InfluencerPage({
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
       <Flash error={error} />
-      <div className="rounded-[2rem] bg-gold-500 p-8 text-navy-900">
+      <div className="px-shadow-lg rounded-[2rem] border-2 border-navy-900 bg-gold-500 p-8 text-navy-900">
         <div className="flex flex-wrap items-center gap-6">
-          <div className="grid h-28 w-28 shrink-0 place-items-center overflow-hidden rounded-full bg-white text-4xl font-bold">
+          <div className="grid h-28 w-28 shrink-0 place-items-center overflow-hidden rounded-2xl border-2 border-navy-900 bg-white text-4xl font-bold">
             {influencer.avatar_url ? (
               <img src={influencer.avatar_url} alt="" className="h-full w-full object-cover" />
             ) : (
@@ -72,7 +72,7 @@ export default async function InfluencerPage({
               <Badge tone="gold">{t(`niches.${influencer.niche}`)}</Badge>
               {influencer.status !== "published" && <Badge>{t(`eventStatus.${influencer.status}`)}</Badge>}
             </div>
-            <h1 className="text-3xl font-bold">
+            <h1 className="font-[family-name:var(--font-display)] text-3xl font-semibold uppercase">
               <MaskedText text={influencer.name} />
             </h1>
             <p className="text-sm text-navy-700">

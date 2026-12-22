@@ -1,7 +1,8 @@
 import type { Locale } from "@/i18n/routing";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { Card, Field, Input } from "@/components/ui";
+import { Field, Input } from "@/components/ui";
+import { AuthFrame } from "@/components/AuthFrame";
 import { SubmitButton } from "@/components/SubmitButton";
 import { Flash } from "@/components/Flash";
 import { signIn, signInWithGoogle } from "../actions";
@@ -19,9 +20,7 @@ export default async function LoginPage({
   const t = await getTranslations("auth");
 
   return (
-    <div className="mx-auto max-w-md px-4 py-16">
-      <Card>
-        <h1 className="mb-6 text-2xl font-bold">{t("loginTitle")}</h1>
+    <AuthFrame label="[ 01 / LOG IN ]" title={t("loginTitle")}>
         <Flash
           error={error ? (error === "invalid" || error === "unconfirmed" ? t(error) : error) : undefined}
           ok={ok === "checkEmail" ? t("checkEmail") : undefined}
@@ -51,7 +50,6 @@ export default async function LoginPage({
             {t("signupButton")}
           </Link>
         </p>
-      </Card>
-    </div>
+    </AuthFrame>
   );
 }

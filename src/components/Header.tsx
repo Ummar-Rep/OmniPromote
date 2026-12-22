@@ -10,7 +10,7 @@ export async function Header() {
   const { profile } = await getSession();
 
   return (
-    <header className="no-print sticky top-0 z-40 border-b border-navy-100 bg-white/90 text-navy-900 backdrop-blur">
+    <header className="no-print sticky top-0 z-40 border-b-2 border-navy-900 bg-white/90 text-navy-900 backdrop-blur">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
         <Link href="/" dir="ltr" className="flex items-center gap-2 font-[family-name:var(--font-display)] text-2xl font-black tracking-tight">
           <svg viewBox="0 0 5 5" className="h-7 w-7" shapeRendering="crispEdges" aria-hidden>
@@ -34,34 +34,34 @@ export async function Header() {
           </div>
           {profile ? (
             <>
-              <Link href="/dashboard" className="rounded-full px-3 py-1.5 hover:bg-gold-100">
+              <Link href="/dashboard" className="rounded-lg px-3 py-1.5 hover:bg-gold-100">
                 {t("dashboard")}
               </Link>
               {profile.role === "admin" && (
-                <Link href="/admin" className="rounded-full px-3 py-1.5 font-semibold underline decoration-gold-500 decoration-2 underline-offset-4 hover:bg-gold-100">
+                <Link href="/admin" className="rounded-lg px-3 py-1.5 font-semibold underline decoration-gold-500 decoration-2 underline-offset-4 hover:bg-gold-100">
                   {t("admin")}
                 </Link>
               )}
               {["organizer", "media_owner", "agency"].includes(profile.role) && (
-                <Link href="/payouts" className="rounded-full px-3 py-1.5 hover:bg-gold-100">
+                <Link href="/payouts" className="rounded-lg px-3 py-1.5 hover:bg-gold-100">
                   {t("payouts")}
                 </Link>
               )}
-              <Link href="/profile" className="rounded-full px-3 py-1.5 hover:bg-gold-100">
+              <Link href="/profile" className="rounded-lg px-3 py-1.5 hover:bg-gold-100">
                 {t("profile")}
               </Link>
               <form action={signOut}>
-                <button className="rounded-full px-3 py-1.5 text-navy-500 hover:bg-gold-100">{t("logout")}</button>
+                <button className="rounded-lg px-3 py-1.5 text-navy-500 hover:bg-gold-100">{t("logout")}</button>
               </form>
             </>
           ) : (
             <>
-              <Link href="/login" className="rounded-full px-3 py-1.5 hover:bg-gold-100">
+              <Link href="/login" className="rounded-lg px-3 py-1.5 hover:bg-gold-100">
                 {t("login")}
               </Link>
               <Link
                 href="/signup"
-                className="rounded-full bg-navy-900 px-4 py-1.5 font-semibold text-white hover:bg-navy-700"
+                className="rounded-xl border-2 border-navy-900 bg-gold-500 px-4 py-1.5 font-semibold text-navy-900 shadow-[3px_3px_0_0_#111111] transition hover:-translate-y-0.5"
               >
                 {t("signup")}
               </Link>

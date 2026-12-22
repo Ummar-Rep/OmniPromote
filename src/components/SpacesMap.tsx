@@ -8,8 +8,8 @@ export type MapPin = { id: string; lat: number; lng: number; title: string; subt
 
 const pinHtml = (active = false) =>
   `<span style="display:block;width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:${
-    active ? "#0b1a36" : "#c9a227"
-  };border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)"></span>`;
+    active ? "#111111" : "#ecd060"
+  };border:3px solid #111111"></span>`;
 
 function escapeHtml(s: string) {
   return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
@@ -44,7 +44,7 @@ export function SpacesMap({
       const markers = pins.map((p) => {
         const m = L.marker([p.lat, p.lng], { icon }).addTo(map!);
         const title = escapeHtml(p.title);
-        const sub = p.subtitle ? `<br><span style="color:#64748b">${escapeHtml(p.subtitle)}</span>` : "";
+        const sub = p.subtitle ? `<br><span style="color:#111111;opacity:.65">${escapeHtml(p.subtitle)}</span>` : "";
         m.bindPopup(p.href ? `<a href="${p.href}" style="font-weight:600">${title}</a>${sub}` : `<b>${title}</b>${sub}`);
         return m;
       });
@@ -57,5 +57,5 @@ export function SpacesMap({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key, center[0], center[1], zoom]);
 
-  return <div ref={ref} className={`z-0 w-full overflow-hidden rounded-2xl border border-navy-100 ${className}`} />;
+  return <div ref={ref} className={`z-0 w-full overflow-hidden rounded-2xl border-2 border-navy-900 ${className}`} />;
 }

@@ -50,9 +50,9 @@ export default async function EventDetailPage({
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
       <Flash error={error} />
-      <div className="overflow-hidden rounded-[2rem] bg-gold-500 text-navy-900">
+      <div className="px-shadow-lg overflow-hidden rounded-[2rem] border-2 border-navy-900 bg-gold-500 text-navy-900">
         <div className="grid md:grid-cols-2">
-          <div className="aspect-[16/10] bg-gold-300 md:aspect-auto">
+          <div className="aspect-[16/10] border-b-2 border-navy-900 bg-gold-100 md:aspect-auto md:border-b-0 md:border-e-2">
             {event.cover_image_url && <img src={event.cover_image_url} alt="" className="h-full w-full object-cover" />}
           </div>
           <div className="flex flex-col gap-4 p-8">
@@ -60,7 +60,7 @@ export default async function EventDetailPage({
               <Badge tone="gold">{t(`categories.${event.category}`)}</Badge>
               {event.status !== "published" && <Badge>{t(`eventStatus.${event.status}`)}</Badge>}
             </div>
-            <h1 className="text-3xl font-bold leading-tight">
+            <h1 className="font-[family-name:var(--font-display)] text-3xl font-semibold uppercase leading-tight">
               <MaskedText text={pick(event, "title", locale)} />
             </h1>
             <dl className="grid grid-cols-2 gap-4 text-sm">
@@ -183,7 +183,7 @@ export default async function EventDetailPage({
                       </p>
                     )}
                     {canPropose && left > 0 && (
-                      <details className="mt-5 rounded-xl border border-navy-100 p-4 open:bg-navy-50/50">
+                      <details className="mt-5 rounded-xl border-2 border-navy-900 p-4 open:bg-navy-50/50">
                         <summary className="cursor-pointer font-semibold text-navy-900">{t("event.sendProposal")}</summary>
                         <form action={sendProposal} className="mt-4 space-y-4">
                           <input type="hidden" name="event_id" value={event.id} />

@@ -1,7 +1,8 @@
 import type { Locale } from "@/i18n/routing";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { Card, Field, Input } from "@/components/ui";
+import { Field, Input } from "@/components/ui";
+import { AuthFrame } from "@/components/AuthFrame";
 import { SubmitButton } from "@/components/SubmitButton";
 import { Flash } from "@/components/Flash";
 import { signInWithGoogle, signUp } from "../actions";
@@ -27,9 +28,7 @@ export default async function SignupPage({
   ];
 
   return (
-    <div className="mx-auto max-w-lg px-4 py-16">
-      <Card>
-        <h1 className="mb-6 text-2xl font-bold">{t("signupTitle")}</h1>
+    <AuthFrame label="[ 02 / SIGN UP ]" title={t("signupTitle")} wide>
         <Flash error={error ? (error === "terms" ? t("acceptTerms") : error) : undefined} />
         <form action={signUp} className="space-y-4">
           <fieldset>
@@ -38,7 +37,7 @@ export default async function SignupPage({
               {roles.map((r) => (
                 <label
                   key={r.value}
-                  className="flex cursor-pointer gap-3 rounded-xl border border-navy-100 p-4 has-[:checked]:border-gold-500 has-[:checked]:bg-gold-100/40"
+                  className="flex cursor-pointer gap-3 rounded-xl border-2 border-navy-900 p-4 has-[:checked]:bg-gold-500"
                 >
                   <input type="radio" name="role" value={r.value} defaultChecked={r.value === defaultRole} className="mt-1" />
                   <span>
@@ -88,7 +87,6 @@ export default async function SignupPage({
             {t("loginButton")}
           </Link>
         </p>
-      </Card>
-    </div>
+    </AuthFrame>
   );
 }

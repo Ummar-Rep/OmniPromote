@@ -7,6 +7,7 @@ import { buttonClass } from "@/components/ui";
 import type { CSSProperties } from "react";
 import { IconArrow, IconBillboard, IconCalendar, IconStar } from "@/components/Icons";
 import { BillboardIllustration } from "@/components/ServiceIllustrations";
+import { PixelCta, SectionHeading } from "@/components/PixelBlocks";
 import { PixelArrowUp, PixelHeart, PixelMail, PixelMouse, PixelSmiley, PixelStar } from "@/components/PixelArt";
 
 type Featured = { kind: "event" | "space" | "influencer"; href: string; title: string; body: string; image: string | null };
@@ -136,9 +137,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
             {/* channel rail */}
             <div className="hidden lg:col-start-12 lg:row-start-2 lg:flex lg:justify-end">
-              <div className="flex flex-col gap-2 rounded-2xl bg-white/50 p-2 backdrop-blur">
+              <div className="flex flex-col gap-2 rounded-2xl border-2 border-navy-900 bg-white p-2">
                 {channels.map((c) => (
-                  <Link key={c.href} href={c.href} className="grid h-11 w-11 place-items-center rounded-xl text-navy-900 transition hover:bg-white" aria-label={c.title}>
+                  <Link key={c.href} href={c.href} className="grid h-11 w-11 place-items-center rounded-xl text-navy-900 transition hover:bg-gold-500" aria-label={c.title}>
                     {c.icon}
                   </Link>
                 ))}
@@ -160,7 +161,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 <Link href="/events" className={`${buttonClass.dark} rounded-xl px-6 py-3 text-base`}>
                   {t("ctaSponsor")} <IconArrow />
                 </Link>
-                <Link href="/signup?role=organizer" className="inline-flex items-center rounded-xl bg-white/60 px-6 py-3 text-base font-semibold text-navy-900 transition hover:bg-white">
+                <Link href="/signup?role=organizer" className="inline-flex items-center rounded-xl border-2 border-navy-900 bg-white px-6 py-3 text-base font-semibold text-navy-900 transition hover:bg-gold-100">
                   {t("ctaOrganizer")}
                 </Link>
               </div>
@@ -185,96 +186,77 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
-      {/* White services band, joined to the hero by a notch */}
-      <section className="relative bg-white text-navy-900">
-        <svg viewBox="0 0 200 40" className="absolute -top-[39px] left-1/2 h-10 w-48 -translate-x-1/2 text-white" aria-hidden>
-          <path fill="currentColor" d="M0,40 C70,40 88,0 100,0 C112,0 130,40 200,40 Z" />
-        </svg>
-        <div className="mx-auto max-w-6xl px-4 py-20">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold-600">✦ {t("servicesEyebrow")}</p>
-              <h2 className="mt-3 max-w-xl text-4xl font-bold leading-tight">
-                {t("servicesTitle")} <span className="rounded-xl bg-gold-400 px-2">{t("servicesAccent")}</span>
-              </h2>
-            </div>
-            <p className="max-w-sm text-sm text-navy-500">{t("servicesBody")}</p>
-          </div>
-
-          <div className="mt-12 grid gap-5 md:grid-cols-3">
-            {channels.map((c) => (
-              <div key={c.href} className="group flex flex-col rounded-3xl border border-gold-300 bg-gold-100 p-7 transition hover:-translate-y-1 hover:border-gold-500">
-                <div className="flex items-start justify-between gap-3">
-                  <span className="grid h-16 w-16 place-items-center rounded-2xl bg-gold-400 text-navy-900 transition group-hover:rotate-6">{c.icon}</span>
-                  <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-navy-800">{t("liveCount", { count: c.count })}</span>
-                </div>
-                <h3 className="mt-6 font-[family-name:var(--font-display)] text-xl font-bold">{c.title}</h3>
-                <p className="mt-3 flex-1 text-sm text-navy-700">{c.body}</p>
-                <div className="mt-6 flex flex-wrap items-center gap-3">
-                  <Link href={c.href} className={buttonClass.primary}>
-                    {c.cta}
-                  </Link>
-                  <Link href={c.owner} className="text-sm font-semibold text-navy-800 underline decoration-gold-500 decoration-2 underline-offset-4 hover:text-navy-900">
-                    {c.ownerCta}
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-16 grid grid-cols-2 gap-6 sm:grid-cols-4">
-            {stats.map((s) => (
-              <div key={s.label} className="flex flex-col items-center text-center">
-                <span className="grid h-28 w-28 place-items-center rounded-full bg-gold-400 font-pixel text-4xl font-bold text-navy-900">
-                  {s.value}
-                </span>
-                <span className="mt-3 text-xs font-medium text-navy-500">{s.label}</span>
-              </div>
-            ))}
-          </div>
-
-          <p className="mt-14 flex flex-wrap items-center justify-center gap-3 rounded-full bg-gold-100 px-6 py-3 text-center text-sm text-navy-800">
-            <span className="rounded-full bg-gold-500 px-3 py-0.5 text-xs font-bold text-navy-900">0%</span>
-            {t("foundingBanner")}
-            <Link href="/signup" className="font-semibold text-navy-900 underline decoration-gold-500 decoration-2 underline-offset-4">
-              {t("offerCta")}
-            </Link>
-          </p>
+      {/* Channels: three framed cards with live counts */}
+      <section className="mx-auto max-w-7xl px-4 py-20">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <SectionHeading index="02/06" title={t("servicesTitle")} accent={t("servicesAccent")} />
+          <p className="max-w-sm text-sm text-navy-500">{t("servicesBody")}</p>
         </div>
+
+        <div className="mt-12 grid gap-6 md:grid-cols-3">
+          {channels.map((c, i) => (
+            <div key={c.href} className="px-lift group flex flex-col rounded-2xl border-2 border-navy-900 bg-white p-7">
+              <div className="flex items-start justify-between gap-3">
+                <span className="grid h-16 w-16 place-items-center rounded-xl border-2 border-navy-900 bg-gold-500 text-navy-900">{c.icon}</span>
+                <span className="font-pixel text-xs text-navy-900">[0{i + 1}/03]</span>
+              </div>
+              <h3 className="mt-6 text-xl font-semibold uppercase">{c.title}</h3>
+              <p className="mt-3 flex-1 text-sm text-navy-500">{c.body}</p>
+              <span className="mt-4 w-fit rounded-md border-2 border-navy-900 bg-gold-100 px-2 py-0.5 text-xs font-semibold">{t("liveCount", { count: c.count })}</span>
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <Link href={c.href} className={buttonClass.primary}>
+                  {c.cta} <IconArrow />
+                </Link>
+                <Link href={c.owner} className="text-sm font-semibold text-navy-900 underline decoration-gold-500 decoration-4 underline-offset-4">
+                  {c.ownerCta}
+                </Link>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-14 grid grid-cols-2 overflow-hidden rounded-2xl border-2 border-navy-900 sm:grid-cols-4">
+          {stats.map((s, i) => (
+            <div key={s.label} className={`flex flex-col items-start gap-2 p-6 ${i % 2 ? "bg-gold-100" : "bg-white"} ${i > 0 ? "sm:border-s-2 sm:border-navy-900" : ""}`}>
+              <span className="font-pixel text-5xl font-bold leading-none text-navy-900">{s.value}</span>
+              <span className="text-xs font-semibold uppercase text-navy-900">{s.label}</span>
+            </div>
+          ))}
+        </div>
+
+        <p className="mt-8 flex flex-wrap items-center justify-center gap-3 rounded-xl border-2 border-navy-900 bg-gold-500 px-6 py-3 text-center text-sm text-navy-900">
+          <span className="font-pixel text-sm font-bold">0%</span>
+          {t("foundingBanner")}
+          <Link href="/signup" className="font-semibold underline decoration-2 underline-offset-4">
+            {t("offerCta")}
+          </Link>
+        </p>
       </section>
 
-      {/* Featured listings: big mixed-weight heading, numbered white cards */}
+      {/* Featured listings: numbered framed cards */}
       {featured.length > 0 && (
-        <section className="relative overflow-hidden bg-gold-100 py-20">
-          <div className="blob pointer-events-none absolute -end-16 top-10 h-48 w-48 bg-gold-400" />
-          <div className="relative mx-auto max-w-6xl px-4">
-            <h2 className="text-5xl uppercase leading-none text-navy-900 sm:text-7xl">
-              <span className="font-black">{t("featuredBold")}</span> <span className="font-light">{t("featuredLight")}</span>
-            </h2>
+        <section className="border-y-2 border-navy-900 bg-gold-100 py-20">
+          <div className="mx-auto max-w-7xl px-4">
+            <SectionHeading index="03/06" title={`${t("featuredBold")} ${t("featuredLight")}`} />
             <div className="mt-12 space-y-6">
               {featured.map((f, i) => (
                 <Link
                   key={f.href}
                   href={f.href}
-                  className="group relative grid items-center gap-6 overflow-hidden rounded-[2rem] border border-gold-300 bg-white p-5 text-navy-900 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md md:grid-cols-[18rem_1fr] md:p-6"
+                  className="px-lift group relative grid items-center gap-6 overflow-hidden rounded-2xl border-2 border-navy-900 bg-white p-5 text-navy-900 md:grid-cols-[18rem_1fr] md:p-6"
                 >
-                  <div className="aspect-[4/3] overflow-hidden rounded-3xl bg-gold-300">
+                  <div className="aspect-[4/3] overflow-hidden rounded-xl border-2 border-navy-900 bg-gold-500">
                     {f.image && <img src={f.image} alt="" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy" />}
                   </div>
                   <div className="pe-16">
-                    <p className="text-xs font-semibold uppercase tracking-widest text-gold-600">{kindLabel[f.kind]}</p>
-                    <h3 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-bold">{f.title}</h3>
+                    <span className="rounded-md border-2 border-navy-900 bg-gold-500 px-2 py-0.5 text-xs font-semibold uppercase">{kindLabel[f.kind]}</span>
+                    <h3 className="mt-3 text-2xl font-semibold uppercase">{f.title}</h3>
                     <p className="mt-3 line-clamp-3 text-sm text-navy-500">{f.body}</p>
-                    <span className="mt-5 inline-flex items-center gap-3 rounded-full bg-gold-400 py-1.5 pe-1.5 ps-4 text-sm font-semibold text-navy-900">
-                      {t("viewDetails")}
-                      <span className="grid h-7 w-7 place-items-center rounded-full bg-white text-navy-900">
-                        <IconArrow />
-                      </span>
+                    <span className={`${buttonClass.dark} mt-5`}>
+                      {t("viewDetails")} <IconArrow />
                     </span>
                   </div>
-                  <span className="absolute end-6 top-4 font-[family-name:var(--font-display)] text-6xl font-black text-gold-400">
-                    {i + 1}
-                  </span>
+                  <span className="absolute end-6 top-4 font-pixel text-5xl font-bold text-navy-900">0{i + 1}</span>
                 </Link>
               ))}
             </div>
@@ -282,49 +264,45 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </section>
       )}
 
-      {/* How it works: oversized vertical word, yellow step cards */}
-      <section id="how" className="mx-auto max-w-6xl px-4 py-20">
-        <div className="flex gap-8">
-          <span className="side-word hidden text-7xl text-navy-900 md:block">{t("howTitle")}</span>
-          <div className="flex-1">
-            <h2 className="mb-8 text-4xl font-black text-navy-900 md:hidden">{t("howTitle")}</h2>
-            <div className="grid gap-6 md:grid-cols-2">
-              {steps.map((s) => (
-                <div key={s.title} className="rounded-[2rem] bg-gold-400 p-7 text-navy-900">
-                  <h3 className="mb-6 font-[family-name:var(--font-display)] text-xl font-bold">{s.title}</h3>
-                  <ol className="space-y-5">
-                    {s.items.map((item, i) => (
-                      <li key={i} className="flex gap-4">
-                        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white text-sm font-bold text-navy-900">
-                          {i + 1}
-                        </span>
-                        <span className="pt-1 text-navy-800">{item}</span>
-                      </li>
-                    ))}
-                  </ol>
-                </div>
-              ))}
+      {/* How it works */}
+      <section id="how" className="mx-auto max-w-7xl px-4 py-20">
+        <SectionHeading index="04/06" title={t("howTitle")} />
+        <div className="mt-10 grid gap-6 md:grid-cols-2">
+          {steps.map((s, si) => (
+            <div key={s.title} className={`rounded-2xl border-2 border-navy-900 p-7 text-navy-900 ${si === 0 ? "bg-gold-500" : "bg-white"}`}>
+              <h3 className="mb-6 text-xl font-semibold uppercase">{s.title}</h3>
+              <ol className="space-y-4">
+                {s.items.map((item, i) => (
+                  <li key={i} className="flex gap-4">
+                    <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-md border-2 border-navy-900 font-pixel text-sm font-bold ${si === 0 ? "bg-white" : "bg-gold-500"}`}>
+                      {i + 1}
+                    </span>
+                    <span className="pt-1.5">{item}</span>
+                  </li>
+                ))}
+              </ol>
             </div>
-          </div>
+          ))}
         </div>
       </section>
 
       {/* FAQ */}
-      <section className="bg-gold-100 py-20 text-navy-900">
-        <div className="mx-auto grid max-w-6xl gap-12 px-4 lg:grid-cols-[1fr_1.4fr]">
+      <section className="border-y-2 border-navy-900 bg-gold-100 py-20 text-navy-900">
+        <div className="mx-auto grid max-w-7xl gap-12 px-4 lg:grid-cols-[1fr_1.4fr]">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold-600">✦ {t("faqEyebrow")}</p>
-            <h2 className="mt-3 text-4xl font-bold leading-tight">
-              {t("faqTitle")} <span className="rounded-xl bg-gold-400 px-2">{t("faqAccent")}</span>
-            </h2>
-            <div className="blob mt-10 hidden h-40 w-40 bg-gold-400 lg:block" />
+            <SectionHeading index="05/06" title={t("faqTitle")} accent={t("faqAccent")} />
+            <div aria-hidden className="mt-10 hidden grid-cols-4 gap-2 lg:grid lg:w-40">
+              {[1, 0, 1, 1, 0, 1, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1].map((on, i) => (
+                <span key={i} className={`aspect-square ${on ? "bg-gold-500" : ""}`} />
+              ))}
+            </div>
           </div>
           <div className="space-y-3">
             {faqs.map((f, i) => (
-              <details key={i} className="group rounded-2xl border border-gold-300 bg-white p-5 open:border-gold-500" open={i === 0}>
+              <details key={i} className="group rounded-xl border-2 border-navy-900 bg-white p-5 open:bg-white" open={i === 0}>
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">
                   {f.q}
-                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-gold-400 text-navy-900 transition group-open:rotate-45">+</span>
+                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-md border-2 border-navy-900 bg-gold-500 font-pixel text-navy-900 transition group-open:rotate-45">+</span>
                 </summary>
                 <p className="mt-3 text-sm text-navy-500">{f.a}</p>
               </details>
@@ -334,16 +312,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       </section>
 
       {/* Let's talk */}
-      <section className="mx-auto max-w-6xl px-4 pt-20">
-        <div className="relative overflow-hidden rounded-[2.5rem] bg-gold-400 px-8 py-14 sm:px-14">
-          <div className="blob pointer-events-none absolute -bottom-16 -end-10 h-56 w-56 bg-white/70" />
-          <h2 className="relative text-5xl font-black text-navy-900 sm:text-7xl">{t("talkTitle")}</h2>
-          <p className="relative mt-4 max-w-lg text-navy-800">{t("talkBody")}</p>
-          <Link href="/signup" className={`${buttonClass.dark} relative mt-8 px-6 py-3 text-base`}>
-            {t("talkCta")} <IconArrow />
-          </Link>
-        </div>
-      </section>
+      <PixelCta title={t("talkTitle")} body={t("talkBody")} word="Hi!">
+        <Link href="/signup" className={`${buttonClass.dark} px-6 py-3 text-base`}>
+          {t("talkCta")} <IconArrow />
+        </Link>
+      </PixelCta>
     </>
   );
 }
