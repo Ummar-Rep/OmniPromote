@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Map as LeafletMap, Marker } from "leaflet";
 
 const PIN =
-  '<span style="display:block;width:24px;height:24px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#c9a227;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)"></span>';
+  '<span style="display:block;width:24px;height:24px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#ecd060;border:3px solid #111111;box-shadow:0 1px 4px rgba(0,0,0,.4)"></span>';
 
 // Click the map (or type coordinates) to set where the ad space is. Submits as `lat` and `lng`.
 export function LocationPicker({
@@ -70,7 +70,7 @@ export function LocationPicker({
   return (
     <div className="space-y-2">
       <p className="text-xs text-navy-500">{labels.hint}</p>
-      <div ref={ref} className="z-0 h-72 w-full overflow-hidden rounded-xl border border-navy-100" />
+      <div ref={ref} className="z-0 h-72 w-full overflow-hidden rounded-xl border-2 border-navy-900" />
       <div className="grid grid-cols-2 gap-3 text-xs text-navy-500">
         <label>
           {labels.lat}
@@ -81,7 +81,7 @@ export function LocationPicker({
             required
             value={pos?.[0] ?? ""}
             onChange={(e) => typed(0, e.target.value)}
-            className="mt-1 w-full rounded-lg border border-navy-100 px-3 py-2 text-sm text-navy-900"
+            className="mt-1 w-full rounded-lg border-2 border-navy-900 px-3 py-2 text-sm text-navy-900"
           />
         </label>
         <label>
@@ -93,7 +93,7 @@ export function LocationPicker({
             required
             value={pos?.[1] ?? ""}
             onChange={(e) => typed(1, e.target.value)}
-            className="mt-1 w-full rounded-lg border border-navy-100 px-3 py-2 text-sm text-navy-900"
+            className="mt-1 w-full rounded-lg border-2 border-navy-900 px-3 py-2 text-sm text-navy-900"
           />
         </label>
       </div>

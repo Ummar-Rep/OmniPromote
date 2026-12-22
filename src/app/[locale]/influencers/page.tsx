@@ -41,7 +41,7 @@ export default async function BrowseInfluencersPage({
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
       <PageHeader title={t("influencers.title")} subtitle={t("influencers.subtitle")} />
-      <form className="mb-8 grid gap-3 rounded-2xl border border-navy-100 bg-white p-4 sm:grid-cols-2 lg:grid-cols-4">
+      <form className="mb-8 grid gap-3 rounded-2xl border-2 border-navy-900 bg-white p-4 sm:grid-cols-2 lg:grid-cols-4">
         <Input name="q" defaultValue={sp.q} placeholder={t("influencers.search")} className="lg:col-span-2" />
         <Select name="niche" defaultValue={sp.niche ?? ""} aria-label={t("influencerForm.niche")}>
           <option value="">

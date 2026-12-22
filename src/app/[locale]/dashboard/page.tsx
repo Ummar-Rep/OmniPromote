@@ -137,7 +137,7 @@ export default async function DashboardPage({ params }: { params: Promise<{ loca
                 <Link
                   key={e.id}
                   href={`/dashboard/events/${e.id}`}
-                  className="rounded-2xl border border-navy-100 bg-white p-5 transition hover:shadow-md"
+                  className="rounded-2xl border-2 border-navy-900 bg-white p-5 px-lift"
                 >
                   <div className="mb-2 flex items-center justify-between gap-2">
                     <Badge tone={statusTone[e.status]}>{t(`eventStatus.${e.status}`)}</Badge>
@@ -164,7 +164,7 @@ export default async function DashboardPage({ params }: { params: Promise<{ loca
                 <Link
                   key={s.id}
                   href={`/dashboard/spaces/${s.id}`}
-                  className="rounded-2xl border border-navy-100 bg-white p-5 transition hover:shadow-md"
+                  className="rounded-2xl border-2 border-navy-900 bg-white p-5 px-lift"
                 >
                   <div className="mb-2 flex items-center justify-between gap-2">
                     <Badge tone={statusTone[s.status]}>{t(`eventStatus.${s.status}`)}</Badge>
@@ -192,7 +192,7 @@ export default async function DashboardPage({ params }: { params: Promise<{ loca
                 <Link
                   key={i.id}
                   href={`/dashboard/influencers/${i.id}`}
-                  className="rounded-2xl border border-navy-100 bg-white p-5 transition hover:shadow-md"
+                  className="rounded-2xl border-2 border-navy-900 bg-white p-5 px-lift"
                 >
                   <div className="mb-2 flex items-center justify-between gap-2">
                     <Badge tone={statusTone[i.status]}>{t(`eventStatus.${i.status}`)}</Badge>
@@ -216,7 +216,7 @@ export default async function DashboardPage({ params }: { params: Promise<{ loca
             {isAgency ? t("dashboard.campaignsReceived") : t("dashboard.campaignsSent")}
           </h2>
           {campaigns?.length ? (
-            <div className="overflow-x-auto rounded-2xl border border-navy-100 bg-white">
+            <div className="overflow-x-auto rounded-2xl border-2 border-navy-900 bg-white">
               <table className="w-full text-sm">
                 <thead className="bg-navy-50 text-xs uppercase text-navy-500">
                   <tr>
@@ -262,7 +262,7 @@ export default async function DashboardPage({ params }: { params: Promise<{ loca
             {isMediaOwner ? t("dashboard.bookingsReceived") : t("dashboard.bookingsSent")}
           </h2>
           {bookings?.length ? (
-            <div className="overflow-x-auto rounded-2xl border border-navy-100 bg-white">
+            <div className="overflow-x-auto rounded-2xl border-2 border-navy-900 bg-white">
               <table className="w-full text-sm">
                 <thead className="bg-navy-50 text-xs uppercase text-navy-500">
                   <tr>
@@ -308,7 +308,7 @@ export default async function DashboardPage({ params }: { params: Promise<{ loca
           {isOrganizer ? t("dashboard.proposalsReceived") : t("dashboard.proposalsSent")}
         </h2>
         {proposals?.length ? (
-          <div className="overflow-x-auto rounded-2xl border border-navy-100 bg-white">
+          <div className="overflow-x-auto rounded-2xl border-2 border-navy-900 bg-white">
             <table className="w-full text-sm">
               <thead className="bg-navy-50 text-start text-xs uppercase text-navy-500">
                 <tr>
@@ -354,7 +354,7 @@ export default async function DashboardPage({ params }: { params: Promise<{ loca
       <section>
         <h2 className="mb-4 text-lg font-bold">{t("dashboard.deals")}</h2>
         {deals?.length ? (
-          <div className="overflow-x-auto rounded-2xl border border-navy-100 bg-white">
+          <div className="overflow-x-auto rounded-2xl border-2 border-navy-900 bg-white">
             <table className="w-full text-sm">
               <thead className="bg-navy-50 text-xs uppercase text-navy-500">
                 <tr>

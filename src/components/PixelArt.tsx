@@ -1,6 +1,6 @@
-/* Tiny pixel-art stickers drawn from character grids. "#" = ink, "y" = yellow, "w" = white, "p" = pink, "." = empty. */
+/* Tiny pixel-art stickers drawn from character grids. "#" = ink, "y" = yellow, "w" = white, "." = empty. */
 
-const palette: Record<string, string> = { "#": "#111111", y: "#ecd060", w: "#ffffff", p: "#ff8fb8", o: "#ff9461", g: "#7fd6a8", v: "#b9a6ff" };
+const palette: Record<string, string> = { "#": "#111111", y: "#ecd060", w: "#ffffff", c: "#fbf4d2" };
 
 function Pixels({ rows, className = "" }: { rows: string[]; className?: string }) {
   const w = rows[0].length;
@@ -16,7 +16,7 @@ function Pixels({ rows, className = "" }: { rows: string[]; className?: string }
 export const PixelHeart = ({ className }: { className?: string }) => (
   <Pixels
     className={className}
-    rows={[".##.##.", "#pp#pp#", "#pppwp#", "#ppppp#", ".#ppp#.", "..#p#..", "...#..."]}
+    rows={[".##.##.", "#yy#yy#", "#yyywy#", "#yyyyy#", ".#yyy#.", "..#y#..", "...#..."]}
   />
 );
 

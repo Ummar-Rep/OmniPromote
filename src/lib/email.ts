@@ -20,9 +20,9 @@ export async function notifyUser(
 
   const link = `${SITE_URL}/en${path}`;
   const html = `
-    <div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#0b1a36">
+    <div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#111111">
       <p>${body.en}</p>
-      <p><a href="${link}" style="background:#c9a227;color:#0b1a36;padding:10px 16px;border-radius:6px;text-decoration:none">Open OmniPromote</a></p>
+      <p><a href="${link}" style="background:#ecd060;color:#111111;padding:10px 16px;border-radius:10px;border:2px solid #111111;text-decoration:none">Open OmniPromote</a></p>
       <hr style="border:none;border-top:1px solid #ddd;margin:24px 0" />
       <p dir="rtl" style="text-align:right">${body.ar}</p>
     </div>`;

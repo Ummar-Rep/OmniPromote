@@ -46,8 +46,8 @@ export default async function AdminPage({
           <Link
             key={k}
             href={{ pathname: "/admin", query: { tab: k } }}
-            className={`rounded-lg px-3 py-1.5 text-sm font-medium ${
-              tab === k ? "bg-navy-900 text-white" : "bg-white text-navy-700 hover:bg-navy-50"
+            className={`rounded-lg border-2 border-navy-900 px-3 py-1.5 text-sm font-semibold ${
+              tab === k ? "bg-gold-500 text-navy-900 shadow-[3px_3px_0_0_#111111]" : "bg-white text-navy-900 hover:bg-gold-100"
             }`}
           >
             {t(`admin.${TAB_LABEL[k]}`)}
@@ -244,7 +244,7 @@ async function CompaniesTab({ supabase, locale }: Props) {
     .limit(200)
     .returns<Profile[]>();
   return (
-    <div className="overflow-x-auto rounded-2xl border border-navy-100 bg-white">
+    <div className="overflow-x-auto rounded-2xl border-2 border-navy-900 bg-white">
       <table className="w-full text-sm">
         <thead className="bg-navy-50 text-xs uppercase text-navy-500">
           <tr>
@@ -323,7 +323,7 @@ async function DealsTab({ supabase, locale }: Props) {
               {d.refunded_at && <> · {t("deal.refunded")}</>}
             </p>
             {d.status === "disputed" && d.dispute_reason && (
-              <p className="rounded-lg bg-red-50 p-3 text-sm text-red-800">{d.dispute_reason}</p>
+              <p className="rounded-lg border-2 border-navy-900 bg-gold-100 p-3 text-sm text-navy-900">{d.dispute_reason}</p>
             )}
             {!closed && (
               <form action={dealAction} className="flex flex-wrap items-center gap-2">
@@ -394,7 +394,7 @@ async function AttemptsTab({ supabase, locale }: Props) {
     .limit(200);
   if (!rows?.length) return <Card>{t("common.none")}</Card>;
   return (
-    <div className="overflow-x-auto rounded-2xl border border-navy-100 bg-white">
+    <div className="overflow-x-auto rounded-2xl border-2 border-navy-900 bg-white">
       <table className="w-full text-sm">
         <thead className="bg-navy-50 text-xs uppercase text-navy-500">
           <tr>

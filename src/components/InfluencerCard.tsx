@@ -25,10 +25,10 @@ export function InfluencerCard({ influencer, showPrice }: { influencer: Influenc
   return (
     <Link
       href={`/influencers/${influencer.id}`}
-      className="group flex flex-col gap-3 rounded-2xl border border-navy-100 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+      className="group flex flex-col gap-3 rounded-2xl border-2 border-navy-900 bg-white p-5 px-lift"
     >
       <div className="flex items-center gap-3">
-        <div className="grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-full bg-navy-100 text-lg font-bold text-navy-700">
+        <div className="grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-xl border-2 border-navy-900 bg-gold-500 text-lg font-bold text-navy-700">
           {influencer.avatar_url ? (
             <img src={influencer.avatar_url} alt="" className="h-full w-full object-cover" loading="lazy" />
           ) : (

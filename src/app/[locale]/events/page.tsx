@@ -61,7 +61,7 @@ export default async function BrowseEventsPage({
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
       <PageHeader title={t("browse.title")} subtitle={t("browse.subtitle")} />
-      <form className="mb-8 grid gap-3 rounded-2xl border border-navy-100 bg-white p-4 sm:grid-cols-2 lg:grid-cols-4">
+      <form className="mb-8 grid gap-3 rounded-2xl border-2 border-navy-900 bg-white p-4 sm:grid-cols-2 lg:grid-cols-4">
         <Input name="q" defaultValue={sp.q} placeholder={t("browse.search")} className="lg:col-span-2" />
         <Select name="emirate" defaultValue={sp.emirate ?? ""} aria-label={t("browse.emirate")}>
           <option value="">

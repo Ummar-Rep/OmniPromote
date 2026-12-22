@@ -16,7 +16,7 @@ export function LanguageSwitcher() {
     <button
       type="button"
       onClick={() => router.replace(query ? `${pathname}?${query}` : pathname, { locale: next })}
-      className="rounded-full border-2 border-navy-900 px-3 py-1 text-sm font-semibold text-navy-900 transition hover:bg-gold-100"
+      className="rounded-xl border-2 border-navy-900 px-3 py-1 text-sm font-semibold text-navy-900 transition hover:bg-gold-100"
     >
       {t("language")}
     </button>

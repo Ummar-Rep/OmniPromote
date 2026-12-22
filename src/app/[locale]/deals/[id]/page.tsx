@@ -99,10 +99,11 @@ export default async function DealPage({
           </Notice>
         </div>
       )}
-      <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <p className="text-sm text-navy-500">{t("deal.title")}</p>
-          <h1 className="text-2xl font-bold">
+      <div className="relative isolate mb-6 flex flex-wrap items-start justify-between gap-4 overflow-hidden rounded-[1.75rem] border-2 border-navy-900 bg-gold-500 px-6 py-7 sm:px-8">
+        <div className="px-grid pointer-events-none absolute inset-0 -z-10 opacity-60" />
+        <div className="relative">
+          <p className="font-pixel text-xs text-navy-900">{t("deal.title")}</p>
+          <h1 className="mt-2 font-[family-name:var(--font-display)] text-3xl font-semibold uppercase leading-tight">
             {dealSubtitle(deal, (n) => t("spaces.weeks", { count: n }))} · {dealTitle(deal, locale)}
           </h1>
           <p className="text-sm text-navy-500">
@@ -129,8 +130,8 @@ export default async function DealPage({
                 return (
                   <li key={i} className="flex items-center gap-3">
                     <span
-                      className={`grid h-7 w-7 place-items-center rounded-full text-xs font-bold ${
-                        done ? "bg-emerald-600 text-white" : current ? "bg-gold-500 text-navy-900" : "bg-navy-100 text-navy-500"
+                      className={`grid h-7 w-7 place-items-center rounded-md border-2 border-navy-900 text-xs font-bold ${
+                        done ? "bg-navy-900 text-gold-500" : current ? "bg-gold-500 text-navy-900" : "bg-navy-100 text-navy-500"
                       }`}
                     >
                       {done ? "✓" : i + 1}
@@ -210,8 +211,8 @@ export default async function DealPage({
                     <p className="text-sm text-navy-500">{t("deal.approveHint")}</p>
                     <SubmitButton>{t("deal.approveProof")}</SubmitButton>
                   </form>
-                  <details className="rounded-xl border border-navy-100 p-4">
-                    <summary className="cursor-pointer text-sm font-semibold text-red-700">{t("deal.raiseConcern")}</summary>
+                  <details className="rounded-xl border-2 border-navy-900 p-4">
+                    <summary className="cursor-pointer text-sm font-semibold text-navy-900 underline decoration-2 underline-offset-4">{t("deal.raiseConcern")}</summary>
                     <form action={raiseDispute} className="mt-3 space-y-3">
                       <input type="hidden" name="deal_id" value={deal.id} />
                       <Textarea name="reason" rows={3} required placeholder={t("deal.concernPlaceholder")} />
@@ -231,7 +232,7 @@ export default async function DealPage({
             {deal.payment_method && (
               <Row label={t("deal.paidBy")} value={t(`deal.method_${deal.payment_method}`)} />
             )}
-            {deal.refunded_at && <p className="text-xs text-red-700">{t("deal.refunded")}</p>}
+            {deal.refunded_at && <p className="text-xs font-semibold text-navy-900">{t("deal.refunded")}</p>}
             {isSponsor || isAdmin ? (
               <>
                 <Row label={t("deal.vat", { rate: pct(deal.vat_rate) })} value={formatAed(deal.vat_aed, locale)} />

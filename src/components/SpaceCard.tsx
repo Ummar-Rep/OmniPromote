@@ -10,13 +10,13 @@ export function SpaceCard({ space, showPrice }: { space: AdSpaceRow; showPrice: 
   return (
     <Link
       href={`/spaces/${space.id}`}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-navy-100 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+      className="group flex flex-col overflow-hidden px-lift rounded-2xl border-2 border-navy-900 bg-white"
     >
-      <div className="relative aspect-[16/9] bg-navy-100">
+      <div className="relative aspect-[16/9] border-b-2 border-navy-900 bg-gold-100">
         {space.cover_image_url && (
           <img src={space.cover_image_url} alt="" className="h-full w-full object-cover" loading="lazy" />
         )}
-        <span className="absolute start-3 top-3 rounded-full bg-navy-900/85 px-2.5 py-1 text-xs font-medium text-white">
+        <span className="absolute start-3 top-3 rounded-md border-2 border-navy-900 bg-gold-500 px-2 py-0.5 text-xs font-semibold text-navy-900">
           {t(`spaceTypes.${space.type}`)}
         </span>
       </div>

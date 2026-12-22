@@ -48,10 +48,11 @@ export default async function BookingPage({
     <div className="mx-auto max-w-5xl px-4 py-10">
       <AutoRefresh />
       <Flash error={error} />
-      <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <p className="text-sm text-navy-500">{t("booking.title")}</p>
-          <h1 className="text-2xl font-bold">{booking.space ? pick(booking.space, "title", locale) : ""}</h1>
+      <div className="relative isolate mb-6 flex flex-wrap items-start justify-between gap-4 overflow-hidden rounded-[1.75rem] border-2 border-navy-900 bg-gold-500 px-6 py-7 sm:px-8">
+        <div className="px-grid pointer-events-none absolute inset-0 -z-10 opacity-60" />
+        <div className="relative">
+          <p className="font-pixel text-xs text-navy-900">{t("booking.title")}</p>
+          <h1 className="mt-2 font-[family-name:var(--font-display)] text-3xl font-semibold uppercase leading-tight">{booking.space ? pick(booking.space, "title", locale) : ""}</h1>
           <p className="text-sm text-navy-500">
             {formatDate(booking.start_date, locale)} – {formatDate(booking.end_date, locale)} ·{" "}
             {t("spaces.weeks", { count: booking.weeks })}
@@ -133,7 +134,7 @@ export default async function BookingPage({
                 <div key={m.id} className={`max-w-[80%] ${mine ? "self-end" : "self-start"}`}>
                   <div
                     className={`whitespace-pre-line rounded-2xl px-4 py-2 text-sm ${
-                      mine ? "bg-navy-900 text-white" : "bg-white text-navy-900 shadow-sm"
+                      mine ? "bg-navy-900 text-white" : "border-2 border-navy-900 bg-white text-navy-900"
                     }`}
                   >
                     <MaskedText text={m.body} />
