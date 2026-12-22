@@ -68,8 +68,8 @@ export function IconCheck() {
 
 export function IconArrow() {
   return (
-    <svg {...base} width={18} height={18} className="rtl:rotate-180">
-      <path d="M5 12h14M13 6l6 6-6 6" />
+    <svg viewBox="0 0 7 7" width={16} height={16} shapeRendering="crispEdges" fill="currentColor" className="rtl:rotate-180" aria-hidden>
+      <path d="M0 3h5v1H0zM3 1h1v1H3zM4 2h1v1H4zM5 3h1v1H5zM4 4h1v1H4zM3 5h1v1H3z" />
     </svg>
   );
 }

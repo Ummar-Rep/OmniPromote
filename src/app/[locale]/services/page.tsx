@@ -1,9 +1,12 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import type { Locale } from "@/i18n/routing";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { buttonClass } from "@/components/ui";
 import { IconArrow, IconBillboard, IconCalendar, IconCheck, IconReceipt, IconShield, IconStar } from "@/components/Icons";
+import { BillboardIllustration, EventIllustration, InfluencerIllustration } from "@/components/ServiceIllustrations";
+import { createClient } from "@/lib/supabase/server";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -15,6 +18,34 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
   const { locale } = await params;
   setRequestLocale(locale as Locale);
   const t = await getTranslations("services");
+  const tHome = await getTranslations("home");
+  const supabase = await createClient();
+  const [{ count: events }, { count: spaces }, { count: influencers }] = await Promise.all([
+    supabase.from("events").select("id", { count: "exact", head: true }).eq("status", "published"),
+    supabase.from("ad_spaces").select("id", { count: "exact", head: true }).eq("status", "published"),
+    supabase.from("influencers").select("id", { count: "exact", head: true }).eq("status", "published"),
+  ]);
+  const tabs = [
+    { id: "events", colors: { "--ac": "#ffb48a", "--soft": "#fff3ea", "--strong": "#ff9461" }, href: "/events", title: t("eventsTitle"), short: t("eventsShort"), count: tHome("liveCount", { count: events ?? 0 }), art: <EventIllustration brand={t("illoBrand")} /> },
+    {
+      id: "spaces",
+      colors: { "--ac": "#7fd6a8", "--soft": "#e9f8f0", "--strong": "#45bf81" },
+      href: "/spaces",
+      title: t("spacesTitle"),
+      short: t("spacesShort"),
+      count: tHome("liveCount", { count: spaces ?? 0 }),
+      art: <BillboardIllustration ads={[t("illoAd1"), t("illoAd2"), t("illoAd3")]} />,
+    },
+    {
+      id: "influencers",
+      colors: { "--ac": "#b9a6ff", "--soft": "#f1edff", "--strong": "#9479ff" },
+      href: "/influencers",
+      title: t("influencersTitle"),
+      short: t("influencersShort"),
+      count: tHome("liveCount", { count: influencers ?? 0 }),
+      art: <InfluencerIllustration live={t("illoLive")} />,
+    },
+  ];
 
   const services = [
     {
@@ -60,23 +91,52 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
 
   return (
     <>
-      <section className="relative overflow-hidden bg-gold-400">
-        <div className="blob pointer-events-none absolute -start-20 top-16 h-64 w-64 bg-white/60" />
+      {/* White "drawing board" with three big tabs; illustrations animate on hover or focus */}
+      <section className="relative overflow-hidden bg-white">
+        <div
+          className="pointer-events-none absolute inset-0 opacity-[0.35]"
+          style={{ backgroundImage: "radial-gradient(#d6d3c6 1px, transparent 1px)", backgroundSize: "22px 22px" }}
+        />
         <div className="relative mx-auto max-w-6xl px-4 pb-20 pt-14 lg:pt-20">
-          <p className="text-sm font-semibold uppercase tracking-[0.35em] text-navy-900">{t("eyebrow")}</p>
-          <h1 className="mt-5 max-w-4xl text-4xl font-black leading-[1.05] text-navy-900 sm:text-6xl">{t("title")}</h1>
-          <p className="mt-6 max-w-2xl text-lg text-navy-800">{t("intro")}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            {services.map((s) => (
-              <a key={s.id} href={`#${s.id}`} className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-navy-900 hover:bg-gold-100">
-                <span className="[&>svg]:h-4 [&>svg]:w-4">{s.icon}</span> {s.title}
-              </a>
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="text-sm font-semibold uppercase tracking-[0.35em] text-gold-600">{t("eyebrow")}</p>
+            <h1 className="mt-4 text-4xl font-black leading-[1.05] text-navy-900 sm:text-6xl">{t("title")}</h1>
+            <p className="mx-auto mt-5 max-w-2xl text-lg text-navy-500">{t("intro")}</p>
+          </div>
+          <div className="svc-grid mt-14 grid gap-8 md:grid-cols-3">
+            {tabs.map((tab, i) => (
+              <Link
+                key={tab.id}
+                href={tab.href}
+                style={tab.colors as CSSProperties}
+                className="svc-tab sketch-border group flex flex-col border-[2.5px] border-navy-900 p-5 outline-none"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="font-pixel text-sm text-navy-700">[0{i + 1}/03]</span>
+                  <span className="rounded-full border border-navy-900 px-2.5 py-0.5 text-xs font-semibold">{tab.count}</span>
+                </div>
+                <div className="mt-3 aspect-[400/260] w-full" dir="ltr">
+                  {tab.art}
+                </div>
+                <h2 className="mt-5 text-2xl font-black leading-tight text-navy-900">
+                  <span className="svc-title">{tab.title}</span>
+                </h2>
+                <p className="mt-2 flex-1 text-sm text-navy-500">{tab.short}</p>
+                <span className="svc-go mt-5 inline-flex w-fit items-center gap-2 rounded-full bg-gold-400 px-4 py-2 text-sm font-semibold text-navy-900">
+                  {t("browse")} <IconArrow />
+                </span>
+              </Link>
             ))}
           </div>
+          <p className="mt-8 hidden text-center text-sm text-navy-500 [@media(hover:hover)]:block">✦ {t("hoverHint")}</p>
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl space-y-8 px-4 py-20">
+      <section className="mx-auto max-w-6xl px-4 pt-6">
+        <h2 className="text-4xl font-black text-navy-900">{t("detailsTitle")}</h2>
+      </section>
+
+      <section className="mx-auto max-w-6xl space-y-8 px-4 pb-20 pt-8">
         {services.map((s, i) => (
           <div
             key={s.id}
