@@ -196,3 +196,10 @@ html[dir="rtl"] .svc-tab:focus-visible .svc-go { transform: translateX(-4px); }
   .no-print { display: none !important; }
   body { background: white; }
 }
+
+/* Home hero: a length unit that is 1rem on tall windows and shrinks with the window height,
+   so the whole hero (headline to "Promote" and the scroll tab) fits on screen at 100% zoom.
+   5rem = header + top gap; 58 = the hero's height in units of --u, with a little slack. */
+.hero-fit {
+  --u: clamp(0.7rem, (100svh - 5rem) / 58, 1rem);
+}
