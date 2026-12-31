@@ -80,16 +80,16 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     <>
       {/* Hero: pixel layout. Framed yellow panel, staggered headline, live billboard centrepiece, giant pixel wordmark */}
       <section className="bg-white px-2 pt-2 sm:px-3 sm:pt-3">
-        <div className="relative overflow-hidden rounded-[2rem] bg-gold-400 sm:rounded-[2.5rem]">
+        <div className="hero-fit relative overflow-hidden rounded-[2rem] bg-gold-400 sm:rounded-[2.5rem]">
           <div
             className="pointer-events-none absolute inset-0 opacity-30"
             style={{ backgroundImage: "linear-gradient(#ffffff55 1px, transparent 1px), linear-gradient(90deg, #ffffff55 1px, transparent 1px)", backgroundSize: "32px 32px" }}
           />
-          <div className="relative mx-auto grid max-w-7xl grid-cols-1 gap-x-6 px-5 pb-16 pt-10 sm:px-8 lg:grid-cols-12 lg:pb-20 lg:pt-14">
+          <div className="relative mx-auto grid max-w-7xl grid-cols-1 gap-x-6 px-5 pb-16 pt-10 sm:px-8 lg:grid-cols-12 lg:pb-[calc(var(--u)*5)] lg:pt-[calc(var(--u)*3.5)]">
             {/* headline */}
             <div className="lg:col-span-5 lg:col-start-1 lg:row-start-1">
               <span className="font-pixel text-sm text-navy-800">[1/3]</span>
-              <h1 className="mt-3 font-[family-name:var(--font-display)] text-[2.6rem] font-semibold uppercase leading-[0.95] tracking-tight text-navy-900 sm:text-6xl lg:text-[3.6rem]">
+              <h1 className="mt-3 font-[family-name:var(--font-display)] text-[2.6rem] font-semibold uppercase leading-[0.95] tracking-tight text-navy-900 sm:text-6xl lg:text-[calc(var(--u)*3.6)]">
                 {headline.map((w, i) => (
                   <span key={i} className={`block ${["ps-[22%]", "", "ps-[12%]", ""][i % 4]}`}>
                     {i === 2 && <span className="me-3 inline-block h-2.5 w-2.5 translate-y-[-0.2em] bg-navy-900 align-middle" />}
@@ -100,7 +100,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             </div>
 
             {/* centrepiece: a live billboard screen with pixel stickers floating around it */}
-            <div className="relative z-10 mx-auto mt-10 w-full max-w-md lg:col-span-5 lg:col-start-5 lg:row-span-3 lg:row-start-1 lg:mt-10 lg:max-w-none xl:-me-8 xl:ms-6">
+            <div className="relative z-10 mx-auto mt-10 w-full max-w-md lg:col-span-5 lg:col-start-5 lg:row-span-3 lg:row-start-1 lg:mt-[calc(var(--u)*2.5)] lg:max-w-[calc(var(--u)*32)] xl:-me-8 xl:ms-6">
               <PixelMail className="px-bob absolute -end-2 -top-4 z-20 w-14 rotate-12 sm:w-16" />
               <PixelSmiley className="px-bob px-bob-2 absolute -start-4 top-10 z-20 w-11 -rotate-12 sm:w-12" />
               <PixelHeart className="px-bob px-bob-3 absolute -bottom-2 end-8 z-20 w-10" />
@@ -126,20 +126,20 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             </div>
 
             {/* stat */}
-            <div className="mt-10 lg:col-span-3 lg:col-start-10 lg:row-start-1 lg:mt-4 lg:text-end">
+            <div className="mt-10 lg:col-span-3 lg:col-start-10 lg:row-start-1 lg:mt-[calc(var(--u)*1)] lg:text-end">
               <div className="flex items-end gap-3 lg:justify-end">
                 <PixelArrowUp className="mb-2 w-7 text-navy-900" />
-                <span className="font-pixel text-7xl font-bold leading-none text-navy-900">7</span>
-                <span className="pb-1 font-[family-name:var(--font-display)] text-2xl font-semibold uppercase text-navy-800">{t("heroStatLabel")}</span>
+                <span className="font-pixel text-7xl font-bold leading-none lg:text-[calc(var(--u)*4.5)] text-navy-900">7</span>
+                <span className="pb-1 font-[family-name:var(--font-display)] text-2xl font-semibold uppercase text-navy-800 lg:text-[calc(var(--u)*1.5)]">{t("heroStatLabel")}</span>
               </div>
-              <p className="mt-3 text-sm text-navy-800 lg:ms-auto lg:max-w-[16rem]">{t("heroStatBody")}</p>
+              <p className="mt-3 text-sm text-navy-800 lg:ms-auto lg:max-w-[calc(var(--u)*16)] lg:text-[calc(var(--u)*0.875)]">{t("heroStatBody")}</p>
             </div>
 
             {/* channel rail */}
             <div className="hidden lg:col-start-12 lg:row-start-2 lg:flex lg:justify-end">
               <div className="flex flex-col gap-2 rounded-2xl border-2 border-navy-900 bg-white p-2">
                 {channels.map((c) => (
-                  <Link key={c.href} href={c.href} className="grid h-11 w-11 place-items-center rounded-xl text-navy-900 transition hover:bg-gold-500" aria-label={c.title}>
+                  <Link key={c.href} href={c.href} className="grid h-11 w-11 place-items-center rounded-xl lg:h-[calc(var(--u)*2.75)] lg:w-[calc(var(--u)*2.75)] text-navy-900 transition hover:bg-gold-500" aria-label={c.title}>
                     {c.icon}
                   </Link>
                 ))}
@@ -147,7 +147,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             </div>
 
             {/* giant word 1 */}
-            <div aria-hidden dir="ltr" className="pointer-events-none order-first mt-2 select-none font-pixel text-[24vw] font-bold uppercase leading-[0.8] text-white lg:order-none lg:col-span-8 lg:col-start-1 lg:row-start-2 lg:-mt-2 lg:self-end lg:text-[10.5rem] rtl:text-right">
+            <div aria-hidden dir="ltr" className="pointer-events-none order-first mt-2 select-none font-pixel text-[24vw] font-bold uppercase leading-[0.8] text-white lg:order-none lg:col-span-8 lg:col-start-1 lg:row-start-2 lg:-mt-[calc(var(--u)*0.5)] lg:self-end lg:text-[calc(var(--u)*10.5)] rtl:text-right">
               <span className="hidden lg:inline">Omni</span>
             </div>
             <div aria-hidden dir="ltr" className="pointer-events-none mt-10 select-none font-pixel text-[24vw] font-bold uppercase leading-[0.8] text-white lg:hidden">
@@ -155,23 +155,23 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             </div>
 
             {/* subtitle + CTAs */}
-            <div className="mt-6 lg:col-span-5 lg:col-start-1 lg:row-start-3 lg:mt-8">
-              <p className="max-w-md text-base text-navy-800">{t("subtitle")}</p>
-              <div className="mt-6 flex flex-wrap gap-3">
-                <Link href="/events" className={`${buttonClass.dark} rounded-xl px-6 py-3 text-base`}>
+            <div className="mt-6 lg:col-span-5 lg:col-start-1 lg:row-start-3 lg:mt-[calc(var(--u)*2)]">
+              <p className="max-w-md text-base text-navy-800 lg:max-w-[calc(var(--u)*28)] lg:text-[calc(var(--u)*1)]">{t("subtitle")}</p>
+              <div className="mt-6 lg:mt-[calc(var(--u)*1.5)] flex flex-wrap gap-3">
+                <Link href="/events" className={`${buttonClass.dark} rounded-xl px-6 py-3 text-base lg:px-[calc(var(--u)*1.5)] lg:py-[calc(var(--u)*0.75)] lg:text-[calc(var(--u)*1)]`}>
                   {t("ctaSponsor")} <IconArrow />
                 </Link>
-                <Link href="/signup?role=organizer" className="inline-flex items-center rounded-xl border-2 border-navy-900 bg-white px-6 py-3 text-base font-semibold text-navy-900 transition hover:bg-gold-100">
+                <Link href="/signup?role=organizer" className="inline-flex items-center rounded-xl border-2 border-navy-900 bg-white px-6 py-3 text-base font-semibold text-navy-900 lg:px-[calc(var(--u)*1.5)] lg:py-[calc(var(--u)*0.75)] lg:text-[calc(var(--u)*1)] transition hover:bg-gold-100">
                   {t("ctaOrganizer")}
                 </Link>
               </div>
             </div>
 
             {/* side note */}
-            <p className="mt-8 text-sm text-navy-800 lg:col-span-3 lg:col-start-10 lg:row-start-3 lg:mt-10 lg:self-start lg:text-end">{t("heroSideNote")}</p>
+            <p className="mt-8 text-sm text-navy-800 lg:text-[calc(var(--u)*0.875)] lg:col-span-3 lg:col-start-10 lg:row-start-3 lg:mt-[calc(var(--u)*2.5)] lg:self-start lg:text-end">{t("heroSideNote")}</p>
 
             {/* giant word 2 */}
-            <div aria-hidden dir="ltr" className="pointer-events-none mt-4 select-none text-end font-pixel text-[14.5vw] font-bold uppercase leading-[0.8] text-white lg:col-span-7 lg:col-start-6 lg:row-start-4 lg:-mt-6 lg:text-[7.4rem]">
+            <div aria-hidden dir="ltr" className="pointer-events-none mt-4 select-none text-end font-pixel text-[14.5vw] font-bold uppercase leading-[0.8] text-white lg:col-span-7 lg:col-start-6 lg:row-start-4 lg:-mt-[calc(var(--u)*1.5)] lg:text-[calc(var(--u)*7.4)]">
               Promote
             </div>
           </div>
