@@ -1,11 +1,11 @@
 import type { ReactNode } from "react";
 
-/* Section heading in the pixel layout: [02/05] counter + uppercase display title. */
-export function SectionHeading({ index, title, accent, center = false, light = false }: { index: string; title: string; accent?: string; center?: boolean; light?: boolean }) {
+/* Section heading in the pixel layout: optional [02/05] counter + uppercase display title. */
+export function SectionHeading({ index, title, accent, center = false, light = false }: { index?: string; title: string; accent?: string; center?: boolean; light?: boolean }) {
   return (
     <div className={center ? "text-center" : ""}>
-      <span className={`font-pixel text-sm ${light ? "text-gold-500" : "text-navy-900"}`}>[{index}]</span>
-      <h2 className={`mt-2 font-[family-name:var(--font-display)] text-3xl font-semibold uppercase leading-[0.95] tracking-tight sm:text-5xl ${light ? "text-white" : "text-navy-900"}`}>
+      {index && <span className={`font-pixel text-sm ${light ? "text-gold-500" : "text-navy-900"}`}>[{index}]</span>}
+      <h2 className={`${index ? "mt-2 " : ""}font-[family-name:var(--font-display)] text-3xl font-semibold uppercase leading-[0.95] tracking-tight sm:text-5xl ${light ? "text-white" : "text-navy-900"}`}>
         {title} {accent && <span className="bg-gold-500 px-2 text-navy-900">{accent}</span>}
       </h2>
     </div>
