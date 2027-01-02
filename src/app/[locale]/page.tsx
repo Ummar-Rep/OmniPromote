@@ -1,61 +1,96 @@
 import type { Locale } from "@/i18n/routing";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { createClient } from "@/lib/supabase/server";
-import { pick } from "@/lib/format";
+import { formatAed, formatCompact, formatDate, formatNumber, pick } from "@/lib/format";
+import { getSession } from "@/lib/auth";
+import { followersOf, lowestPrice } from "@/components/InfluencerCard";
+import { FeaturedListings, type ListingCard, type ListingTab } from "@/components/FeaturedListings";
+import type { AdSpaceRow, InfluencerRow } from "@/lib/types";
 import { buttonClass } from "@/components/ui";
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { IconArrow, IconBillboard, IconCalendar, IconStar } from "@/components/Icons";
 import { BillboardIllustration } from "@/components/ServiceIllustrations";
 import { PixelCta, SectionHeading } from "@/components/PixelBlocks";
 import { PixelArrowUp, PixelHeart, PixelMail, PixelMouse, PixelSmiley, PixelStar } from "@/components/PixelArt";
 
-type Featured = { kind: "event" | "space" | "influencer"; href: string; title: string; body: string; image: string | null };
+const FEATURED_PER_TAB = 6;
+const HUES = ["#ecd060", "#f6e7a8", "#d9d2c3", "#f3c9a6", "#cfe3d4", "#e9dcf2"];
+
+/* Stand-in picture for a listing without a cover image. */
+function PlaceholderArt({ hue, icon }: { hue: string; icon: ReactNode }) {
+  return (
+    <div className="relative grid h-full w-full place-items-center overflow-hidden" style={{ background: hue }}>
+      <div className="absolute inset-0 opacity-40" style={{ backgroundImage: "linear-gradient(#ffffff66 1px, transparent 1px), linear-gradient(90deg, #ffffff66 1px, transparent 1px)", backgroundSize: "18px 18px" }} />
+      <span className="relative grid h-16 w-16 place-items-center rounded-xl border-2 border-navy-900 bg-white text-navy-900 shadow-[4px_4px_0_0_#111111]">{icon}</span>
+    </div>
+  );
+}
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale as Locale);
   const t = await getTranslations("home");
   const ts = await getTranslations("services");
-  const supabase = await createClient();
+  const tr = await getTranslations();
+  const { supabase, user } = await getSession();
 
   const today = new Date().toISOString().slice(0, 10);
-  const [{ data: event }, { data: space }, { data: influencer }, { count: events }, { count: spaces }, { count: influencers }] =
+  const [{ data: eventRows }, { data: spaceRows }, { data: influencerRows }, { count: events }, { count: spaces }, { count: influencers }] =
     await Promise.all([
       supabase
         .from("events")
-        .select("id, title_en, title_ar, description_en, description_ar, cover_image_url")
+        .select("id, title_en, title_ar, category, emirate, start_date, expected_attendance, cover_image_url, sponsorship_packages(price_aed)")
         .eq("status", "published")
         .gte("end_date", today)
         .order("start_date")
-        .limit(1)
-        .maybeSingle(),
-      supabase
-        .from("ad_spaces")
-        .select("id, title_en, title_ar, description_en, description_ar, cover_image_url")
-        .eq("status", "published")
-        .order("created_at", { ascending: false })
-        .limit(1)
-        .maybeSingle(),
-      supabase
-        .from("influencers")
-        .select("id, name, bio_en, bio_ar, avatar_url")
-        .eq("status", "published")
-        .order("created_at", { ascending: false })
-        .limit(1)
-        .maybeSingle(),
+        .limit(FEATURED_PER_TAB),
+      supabase.from("ad_spaces").select("*").eq("status", "published").order("created_at", { ascending: false }).limit(FEATURED_PER_TAB),
+      supabase.from("influencers").select("*").eq("status", "published").order("created_at", { ascending: false }).limit(FEATURED_PER_TAB),
       supabase.from("events").select("id", { count: "exact", head: true }).eq("status", "published"),
       supabase.from("ad_spaces").select("id", { count: "exact", head: true }).eq("status", "published"),
       supabase.from("influencers").select("id", { count: "exact", head: true }).eq("status", "published"),
     ]);
 
-  const featured: Featured[] = [];
-  if (event)
-    featured.push({ kind: "event", href: `/events/${event.id}`, title: pick(event, "title", locale), body: pick(event, "description", locale), image: event.cover_image_url });
-  if (space)
-    featured.push({ kind: "space", href: `/spaces/${space.id}`, title: pick(space, "title", locale), body: pick(space, "description", locale), image: space.cover_image_url });
-  if (influencer)
-    featured.push({ kind: "influencer", href: `/influencers/${influencer.id}`, title: influencer.name, body: pick(influencer, "bio", locale), image: influencer.avatar_url });
+  const loginForPrice = tr("spaces.loginForPrice");
+  const eventCards: ListingCard[] = (eventRows ?? []).map((e, i) => {
+    const prices = ((e.sponsorship_packages ?? []) as { price_aed: number | null }[]).map((p) => p.price_aed).filter((p): p is number => p !== null).map(Number);
+    return {
+      href: `/events/${e.id}`,
+      image: e.cover_image_url,
+      art: <PlaceholderArt hue={HUES[i % HUES.length]} icon={<IconCalendar />} />,
+      chip: tr(`categories.${e.category}` as "categories.other"),
+      title: pick(e, "title", locale),
+      meta: `${tr(`emirates.${e.emirate as "Dubai"}`)} · ${formatDate(e.start_date, locale)}`,
+      stat: e.expected_attendance ? tr("common.attendees", { count: formatNumber(e.expected_attendance, locale) }) : "",
+      price: prices.length ? tr("common.from", { price: formatAed(Math.min(...prices), locale) }) : "",
+    };
+  });
+  const spaceCards: ListingCard[] = ((spaceRows ?? []) as AdSpaceRow[]).map((s, i) => ({
+    href: `/spaces/${s.id}`,
+    image: s.cover_image_url,
+    art: <PlaceholderArt hue={HUES[i % HUES.length]} icon={<IconBillboard />} />,
+    chip: tr(`spaceTypes.${s.type}`),
+    title: pick(s, "title", locale),
+    meta: `${s.area ? `${s.area}, ` : ""}${tr(`emirates.${s.emirate as "Dubai"}`)}`,
+    stat: s.daily_impressions ? tr("spaces.impressions", { count: formatNumber(s.daily_impressions, locale) }) : "",
+    price: user ? tr("spaces.perWeek", { price: formatAed(s.price_per_week_aed, locale) }) : loginForPrice,
+  }));
+  const influencerCards: ListingCard[] = ((influencerRows ?? []) as InfluencerRow[]).map((inf, i) => {
+    const from = lowestPrice(inf);
+    return {
+      href: `/influencers/${inf.id}`,
+      image: inf.avatar_url,
+      art: <PlaceholderArt hue={HUES[i % HUES.length]} icon={<IconStar />} />,
+      chip: tr(`niches.${inf.niche}`),
+      title: inf.name,
+      meta: `${tr(`niches.${inf.niche}`)} · ${tr(`emirates.${inf.emirate as "Dubai"}`)}`,
+      stat: followersOf(inf)
+        .slice(0, 2)
+        .map((r) => `${tr(`platforms.${r.platform}`)} ${formatCompact(r.count, locale)}`)
+        .join(" · "),
+      price: user ? (from !== null ? tr("common.from", { price: formatAed(from, locale) }) : "") : loginForPrice,
+    };
+  });
 
   const channels = [
     { icon: <IconCalendar />, count: events ?? 0, title: t("channelEventsTitle"), body: t("channelEventsBody"), href: "/events", cta: t("ctaSponsor"), owner: "/signup?role=organizer", ownerCta: t("ctaOrganizer") },
@@ -74,7 +109,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   ];
   const headline = t("title").split(" ");
   const faqs = [1, 2, 3, 4, 5].map((n) => ({ q: t(`faq${n}q` as "faq1q"), a: t(`faq${n}a` as "faq1a") }));
-  const kindLabel = { event: t("typeEvent"), space: t("typeSpace"), influencer: t("typeInfluencer") };
+  const tabs: ListingTab[] = [
+    { key: "events", label: t("featuredTabEvents"), icon: <IconCalendar />, count: events ?? 0, allHref: "/events", allLabel: t("featuredAllEvents"), cta: t("featuredCtaEvent"), emptyTitle: t("featuredEmptyEvents"), emptyBody: t("featuredEmptyEventsBody"), ownerHref: "/signup?role=organizer", ownerCta: t("ctaOrganizer"), items: eventCards },
+    { key: "spaces", label: t("featuredTabSpaces"), icon: <IconBillboard />, count: spaces ?? 0, allHref: "/spaces", allLabel: t("featuredAllSpaces"), cta: t("featuredCtaSpace"), emptyTitle: t("featuredEmptySpaces"), emptyBody: t("featuredEmptySpacesBody"), ownerHref: "/signup?role=media_owner", ownerCta: t("spacesOwnerCta"), items: spaceCards },
+    { key: "influencers", label: t("featuredTabInfluencers"), icon: <IconStar />, count: influencers ?? 0, allHref: "/influencers", allLabel: t("featuredAllInfluencers"), cta: t("featuredCtaInfluencer"), emptyTitle: t("featuredEmptyInfluencers"), emptyBody: t("featuredEmptyInfluencersBody"), ownerHref: "/signup?role=agency", ownerCta: t("influencersAgencyCta"), items: influencerCards },
+  ];
+  const firstWithListings = tabs.findIndex((tab) => tab.items.length > 0);
 
   return (
     <>
@@ -185,6 +225,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
+      {/* Featured listings: a few live listings per category, hidden until anything is published */}
+      {firstWithListings >= 0 && (
+        <FeaturedListings title={t("featuredTitle")} accent={t("featuredAccent")} body={t("featuredBody")} tabs={tabs} initial={firstWithListings} prevLabel={t("featuredPrev")} nextLabel={t("featuredNext")} />
+      )}
+
       {/* Channels: three framed cards with live counts */}
       <section className="mx-auto max-w-7xl px-4 py-20">
         <div className="flex flex-wrap items-end justify-between gap-6">
@@ -231,37 +276,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </Link>
         </p>
       </section>
-
-      {/* Featured listings: numbered framed cards */}
-      {featured.length > 0 && (
-        <section className="border-y-2 border-navy-900 bg-gold-100 py-20">
-          <div className="mx-auto max-w-7xl px-4">
-            <SectionHeading title={`${t("featuredBold")} ${t("featuredLight")}`} />
-            <div className="mt-12 space-y-6">
-              {featured.map((f, i) => (
-                <Link
-                  key={f.href}
-                  href={f.href}
-                  className="px-lift group relative grid items-center gap-6 overflow-hidden rounded-2xl border-2 border-navy-900 bg-white p-5 text-navy-900 md:grid-cols-[18rem_1fr] md:p-6"
-                >
-                  <div className="aspect-[4/3] overflow-hidden rounded-xl border-2 border-navy-900 bg-gold-500">
-                    {f.image && <img src={f.image} alt="" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy" />}
-                  </div>
-                  <div className="pe-16">
-                    <span className="rounded-md border-2 border-navy-900 bg-gold-500 px-2 py-0.5 text-xs font-semibold uppercase">{kindLabel[f.kind]}</span>
-                    <h3 className="mt-3 text-2xl font-semibold uppercase">{f.title}</h3>
-                    <p className="mt-3 line-clamp-3 text-sm text-navy-500">{f.body}</p>
-                    <span className={`${buttonClass.dark} mt-5`}>
-                      {t("viewDetails")} <IconArrow />
-                    </span>
-                  </div>
-                  <span className="absolute end-6 top-4 font-pixel text-5xl font-bold text-navy-900">0{i + 1}</span>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
 
       {/* How it works */}
       <section id="how" className="mx-auto max-w-7xl px-4 py-20">
