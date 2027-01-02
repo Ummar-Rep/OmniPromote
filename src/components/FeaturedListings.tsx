@@ -102,9 +102,9 @@ export function FeaturedListings({ title, accent, body, tabs, initial = 0 }: { t
                 <h3 className="line-clamp-2 min-h-[2.75rem] font-semibold leading-snug text-navy-900">{c.title}</h3>
                 <p className="mt-1 text-sm text-navy-500">{c.meta}</p>
                 <p className="mt-1 text-sm text-navy-500">{c.stat}</p>
-                <div className="mt-auto flex items-center justify-between gap-2 pt-4">
-                  <span className="whitespace-nowrap text-sm font-semibold text-navy-900">{c.price}</span>
-                  <span className={`${buttonClass.dark} shrink-0 gap-1 px-3 py-1.5 text-xs`}>
+                <div className="mt-auto pt-4">
+                  <p className="truncate text-sm font-semibold text-navy-900">{c.price}</p>
+                  <span className={`${buttonClass.dark} mt-3 w-full`}>
                     {tab.cta} <IconArrow />
                   </span>
                 </div>
