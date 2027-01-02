@@ -1,19 +1,23 @@
 import type { Locale } from "@/i18n/routing";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { createClient } from "@/lib/supabase/server";
-import { pick } from "@/lib/format";
+import { formatAed, formatCompact, formatDate, formatNumber, pick } from "@/lib/format";
+import { getSession } from "@/lib/auth";
+import { followersOf, lowestPrice } from "@/components/InfluencerCard";
+import { FeaturedListings, type ListingCard, type ListingTab } from "@/components/FeaturedListings";
+import type { AdSpaceRow, InfluencerRow } from "@/lib/types";
 import { buttonClass } from "@/components/ui";
 import type { CSSProperties, ReactNode } from "react";
 import { IconArrow, IconBillboard, IconCalendar, IconStar } from "@/components/Icons";
 import { BillboardIllustration } from "@/components/ServiceIllustrations";
 import { PixelCta, SectionHeading } from "@/components/PixelBlocks";
-import { FeaturedListings, type ListingTab } from "@/components/FeaturedListings";
 import { PixelArrowUp, PixelHeart, PixelMail, PixelMouse, PixelSmiley, PixelStar } from "@/components/PixelArt";
 
-type Featured = { kind: "event" | "space" | "influencer"; href: string; title: string; body: string; image: string | null };
+const FEATURED_PER_TAB = 6;
+const HUES = ["#ecd060", "#f6e7a8", "#d9d2c3", "#f3c9a6", "#cfe3d4", "#e9dcf2"];
 
-function SampleArt({ hue, icon }: { hue: string; icon: ReactNode }) {
+/* Stand-in picture for a listing without a cover image. */
+function PlaceholderArt({ hue, icon }: { hue: string; icon: ReactNode }) {
   return (
     <div className="relative grid h-full w-full place-items-center overflow-hidden" style={{ background: hue }}>
       <div className="absolute inset-0 opacity-40" style={{ backgroundImage: "linear-gradient(#ffffff66 1px, transparent 1px), linear-gradient(90deg, #ffffff66 1px, transparent 1px)", backgroundSize: "18px 18px" }} />
@@ -22,51 +26,71 @@ function SampleArt({ hue, icon }: { hue: string; icon: ReactNode }) {
   );
 }
 
-export default async function HomePage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ mock?: string }> }) {
+export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  const { mock } = await searchParams;
   setRequestLocale(locale as Locale);
   const t = await getTranslations("home");
   const ts = await getTranslations("services");
-  const supabase = await createClient();
+  const tr = await getTranslations();
+  const { supabase, user } = await getSession();
 
   const today = new Date().toISOString().slice(0, 10);
-  const [{ data: event }, { data: space }, { data: influencer }, { count: events }, { count: spaces }, { count: influencers }] =
+  const [{ data: eventRows }, { data: spaceRows }, { data: influencerRows }, { count: events }, { count: spaces }, { count: influencers }] =
     await Promise.all([
       supabase
         .from("events")
-        .select("id, title_en, title_ar, description_en, description_ar, cover_image_url")
+        .select("id, title_en, title_ar, category, emirate, start_date, expected_attendance, cover_image_url, sponsorship_packages(price_aed)")
         .eq("status", "published")
         .gte("end_date", today)
         .order("start_date")
-        .limit(1)
-        .maybeSingle(),
-      supabase
-        .from("ad_spaces")
-        .select("id, title_en, title_ar, description_en, description_ar, cover_image_url")
-        .eq("status", "published")
-        .order("created_at", { ascending: false })
-        .limit(1)
-        .maybeSingle(),
-      supabase
-        .from("influencers")
-        .select("id, name, bio_en, bio_ar, avatar_url")
-        .eq("status", "published")
-        .order("created_at", { ascending: false })
-        .limit(1)
-        .maybeSingle(),
+        .limit(FEATURED_PER_TAB),
+      supabase.from("ad_spaces").select("*").eq("status", "published").order("created_at", { ascending: false }).limit(FEATURED_PER_TAB),
+      supabase.from("influencers").select("*").eq("status", "published").order("created_at", { ascending: false }).limit(FEATURED_PER_TAB),
       supabase.from("events").select("id", { count: "exact", head: true }).eq("status", "published"),
       supabase.from("ad_spaces").select("id", { count: "exact", head: true }).eq("status", "published"),
       supabase.from("influencers").select("id", { count: "exact", head: true }).eq("status", "published"),
     ]);
 
-  const featured: Featured[] = [];
-  if (event)
-    featured.push({ kind: "event", href: `/events/${event.id}`, title: pick(event, "title", locale), body: pick(event, "description", locale), image: event.cover_image_url });
-  if (space)
-    featured.push({ kind: "space", href: `/spaces/${space.id}`, title: pick(space, "title", locale), body: pick(space, "description", locale), image: space.cover_image_url });
-  if (influencer)
-    featured.push({ kind: "influencer", href: `/influencers/${influencer.id}`, title: influencer.name, body: pick(influencer, "bio", locale), image: influencer.avatar_url });
+  const loginForPrice = tr("spaces.loginForPrice");
+  const eventCards: ListingCard[] = (eventRows ?? []).map((e, i) => {
+    const prices = ((e.sponsorship_packages ?? []) as { price_aed: number | null }[]).map((p) => p.price_aed).filter((p): p is number => p !== null).map(Number);
+    return {
+      href: `/events/${e.id}`,
+      image: e.cover_image_url,
+      art: <PlaceholderArt hue={HUES[i % HUES.length]} icon={<IconCalendar />} />,
+      chip: tr(`categories.${e.category}` as "categories.other"),
+      title: pick(e, "title", locale),
+      meta: `${tr(`emirates.${e.emirate as "Dubai"}`)} · ${formatDate(e.start_date, locale)}`,
+      stat: e.expected_attendance ? tr("common.attendees", { count: formatNumber(e.expected_attendance, locale) }) : "",
+      price: prices.length ? tr("common.from", { price: formatAed(Math.min(...prices), locale) }) : "",
+    };
+  });
+  const spaceCards: ListingCard[] = ((spaceRows ?? []) as AdSpaceRow[]).map((s, i) => ({
+    href: `/spaces/${s.id}`,
+    image: s.cover_image_url,
+    art: <PlaceholderArt hue={HUES[i % HUES.length]} icon={<IconBillboard />} />,
+    chip: tr(`spaceTypes.${s.type}`),
+    title: pick(s, "title", locale),
+    meta: `${s.area ? `${s.area}, ` : ""}${tr(`emirates.${s.emirate as "Dubai"}`)}`,
+    stat: s.daily_impressions ? tr("spaces.impressions", { count: formatNumber(s.daily_impressions, locale) }) : "",
+    price: user ? tr("spaces.perWeek", { price: formatAed(s.price_per_week_aed, locale) }) : loginForPrice,
+  }));
+  const influencerCards: ListingCard[] = ((influencerRows ?? []) as InfluencerRow[]).map((inf, i) => {
+    const from = lowestPrice(inf);
+    return {
+      href: `/influencers/${inf.id}`,
+      image: inf.avatar_url,
+      art: <PlaceholderArt hue={HUES[i % HUES.length]} icon={<IconStar />} />,
+      chip: tr(`niches.${inf.niche}`),
+      title: inf.name,
+      meta: `${tr(`niches.${inf.niche}`)} · ${tr(`emirates.${inf.emirate as "Dubai"}`)}`,
+      stat: followersOf(inf)
+        .slice(0, 2)
+        .map((r) => `${tr(`platforms.${r.platform}`)} ${formatCompact(r.count, locale)}`)
+        .join(" · "),
+      price: user ? (from !== null ? tr("common.from", { price: formatAed(from, locale) }) : "") : loginForPrice,
+    };
+  });
 
   const channels = [
     { icon: <IconCalendar />, count: events ?? 0, title: t("channelEventsTitle"), body: t("channelEventsBody"), href: "/events", cta: t("ctaSponsor"), owner: "/signup?role=organizer", ownerCta: t("ctaOrganizer") },
@@ -85,38 +109,12 @@ export default async function HomePage({ params, searchParams }: { params: Promi
   ];
   const headline = t("title").split(" ");
   const faqs = [1, 2, 3, 4, 5].map((n) => ({ q: t(`faq${n}q` as "faq1q"), a: t(`faq${n}a` as "faq1a") }));
-  const kindLabel = { event: t("typeEvent"), space: t("typeSpace"), influencer: t("typeInfluencer") };
-
-  const hues = ["#ecd060", "#f6e7a8", "#d9d2c3", "#f3c9a6", "#cfe3d4", "#e9dcf2"];
-  const ev = [
-    ["Dubai Food Festival 2027", "Dubai · 14 Feb 2027", "60,000 attendees", "From AED 15,000", "Festival"],
-    ["Abu Dhabi Tech Summit", "Abu Dhabi · 3 Mar 2027", "8,500 attendees", "From AED 25,000", "Conference"],
-    ["Sharjah Family Fun Run", "Sharjah · 21 Jan 2027", "4,000 attendees", "From AED 5,000", "Sports"],
-    ["Marina Music Nights", "Dubai · 7 Feb 2027", "12,000 attendees", "From AED 9,500", "Concert"],
-    ["RAK Adventure Expo", "Ras Al Khaimah · 18 Apr 2027", "6,000 attendees", "From AED 7,000", "Exhibition"],
-  ];
-  const sp = [
-    ["Sheikh Zayed Road unipole", "Al Quoz, Dubai", "420,000 daily views", "AED 38,000 / week", "Billboard"],
-    ["Dubai Mall atrium screen", "Downtown, Dubai", "95,000 daily views", "AED 22,000 / week", "Digital screen"],
-    ["Corniche LED wall", "Corniche, Abu Dhabi", "140,000 daily views", "AED 18,500 / week", "Digital screen"],
-    ["Airport road bridge banner", "Garhoud, Dubai", "310,000 daily views", "AED 27,000 / week", "Bridge banner"],
-    ["City Centre mall lightbox", "Sharjah", "60,000 daily views", "AED 6,500 / week", "Mall"],
-  ];
-  const inf = [
-    ["Sara Al Mansoori", "Food · Dubai", "Instagram 410K · TikTok 220K", "From AED 4,500", "Food"],
-    ["Omar Khalid", "Tech · Abu Dhabi", "YouTube 860K · Instagram 150K", "From AED 9,000", "Tech"],
-    ["Lina Haddad", "Fashion · Dubai", "Instagram 1.2M", "From AED 12,000", "Fashion"],
-    ["Rashid Fitness", "Fitness · Sharjah", "TikTok 540K · Instagram 300K", "From AED 3,800", "Fitness"],
-    ["Noor Travels", "Travel · Dubai", "Instagram 690K", "From AED 6,000", "Travel"],
-  ];
-  const toCards = (rows: string[][], base: string, icon: ReactNode) =>
-    rows.map((r, i) => ({ href: `${base}/${i}`, image: null, title: r[0], meta: r[1], stat: r[2], price: r[3], chip: r[4], art: <SampleArt hue={hues[i % hues.length]} icon={icon} /> }));
   const tabs: ListingTab[] = [
-    { key: "events", label: "Events", icon: <IconCalendar />, count: mock === "empty" ? 0 : 12, allHref: "/events", allLabel: "See all events", cta: "Sponsor", emptyTitle: "No live events yet", emptyBody: "Events appear here as soon as organisers publish them. List yours first and it will be featured on the home page.", ownerHref: "/signup?role=organizer", ownerCta: t("ctaOrganizer"), items: mock === "empty" ? [] : toCards(ev, "/events", <IconCalendar />) },
-    { key: "spaces", label: "Billboards & screens", icon: <IconBillboard />, count: 8, allHref: "/spaces", allLabel: "See all spaces", cta: "Book", emptyTitle: "No live spaces yet", emptyBody: "", ownerHref: "/signup?role=media_owner", ownerCta: t("spacesOwnerCta"), items: toCards(sp, "/spaces", <IconBillboard />) },
-    { key: "influencers", label: "Influencers", icon: <IconStar />, count: 15, allHref: "/influencers", allLabel: "See all influencers", cta: "Hire", emptyTitle: "No live influencers yet", emptyBody: "", ownerHref: "/signup?role=agency", ownerCta: t("influencersAgencyCta"), items: toCards(inf, "/influencers", <IconStar />) },
+    { key: "events", label: t("featuredTabEvents"), icon: <IconCalendar />, count: events ?? 0, allHref: "/events", allLabel: t("featuredAllEvents"), cta: t("featuredCtaEvent"), emptyTitle: t("featuredEmptyEvents"), emptyBody: t("featuredEmptyEventsBody"), ownerHref: "/signup?role=organizer", ownerCta: t("ctaOrganizer"), items: eventCards },
+    { key: "spaces", label: t("featuredTabSpaces"), icon: <IconBillboard />, count: spaces ?? 0, allHref: "/spaces", allLabel: t("featuredAllSpaces"), cta: t("featuredCtaSpace"), emptyTitle: t("featuredEmptySpaces"), emptyBody: t("featuredEmptySpacesBody"), ownerHref: "/signup?role=media_owner", ownerCta: t("spacesOwnerCta"), items: spaceCards },
+    { key: "influencers", label: t("featuredTabInfluencers"), icon: <IconStar />, count: influencers ?? 0, allHref: "/influencers", allLabel: t("featuredAllInfluencers"), cta: t("featuredCtaInfluencer"), emptyTitle: t("featuredEmptyInfluencers"), emptyBody: t("featuredEmptyInfluencersBody"), ownerHref: "/signup?role=agency", ownerCta: t("influencersAgencyCta"), items: influencerCards },
   ];
-  const initialTab = mock === "spaces" ? 1 : mock === "influencers" ? 2 : 0;
+  const firstWithListings = tabs.findIndex((tab) => tab.items.length > 0);
 
   return (
     <>
@@ -227,7 +225,10 @@ export default async function HomePage({ params, searchParams }: { params: Promi
         </div>
       </section>
 
-      <FeaturedListings title="Live on" accent="OmniPromote" body="A few hand-picked listings from each category. Swipe through, or open the full marketplace." tabs={tabs} initial={initialTab} />
+      {/* Featured listings: a few live listings per category, hidden until anything is published */}
+      {firstWithListings >= 0 && (
+        <FeaturedListings title={t("featuredTitle")} accent={t("featuredAccent")} body={t("featuredBody")} tabs={tabs} initial={firstWithListings} prevLabel={t("featuredPrev")} nextLabel={t("featuredNext")} />
+      )}
 
       {/* Channels: three framed cards with live counts */}
       <section className="mx-auto max-w-7xl px-4 py-20">

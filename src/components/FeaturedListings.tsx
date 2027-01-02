@@ -32,7 +32,7 @@ export type ListingTab = {
 };
 
 /* Featured listings: one tab per category, each a swipeable row of equal-height cards. */
-export function FeaturedListings({ title, accent, body, tabs, initial = 0 }: { title: string; accent: string; body: string; tabs: ListingTab[]; initial?: number }) {
+export function FeaturedListings({ title, accent, body, tabs, initial = 0, prevLabel, nextLabel }: { title: string; accent: string; body: string; tabs: ListingTab[]; initial?: number; prevLabel: string; nextLabel: string }) {
   const [active, setActive] = useState(initial);
   const rail = useRef<HTMLDivElement>(null);
   const tab = tabs[active];
@@ -75,10 +75,10 @@ export function FeaturedListings({ title, accent, body, tabs, initial = 0 }: { t
           </Link>
           {tab.items.length > 0 && (
             <div className="hidden items-center gap-2 sm:flex">
-              <button onClick={() => scroll(-1)} aria-label="Previous" className="grid h-10 w-10 place-items-center rounded-xl border-2 border-navy-900 bg-white transition hover:bg-gold-100">
+              <button onClick={() => scroll(-1)} aria-label={prevLabel} className="grid h-10 w-10 place-items-center rounded-xl border-2 border-navy-900 bg-white transition hover:bg-gold-100">
                 <span className="rotate-180"><IconArrow /></span>
               </button>
-              <button onClick={() => scroll(1)} aria-label="Next" className="grid h-10 w-10 place-items-center rounded-xl border-2 border-navy-900 bg-gold-500 shadow-[3px_3px_0_0_#111111] transition hover:-translate-y-0.5">
+              <button onClick={() => scroll(1)} aria-label={nextLabel} className="grid h-10 w-10 place-items-center rounded-xl border-2 border-navy-900 bg-gold-500 shadow-[3px_3px_0_0_#111111] transition hover:-translate-y-0.5">
                 <IconArrow />
               </button>
             </div>
@@ -100,10 +100,10 @@ export function FeaturedListings({ title, accent, body, tabs, initial = 0 }: { t
               </div>
               <div className="flex flex-1 flex-col p-4">
                 <h3 className="line-clamp-2 min-h-[2.75rem] font-semibold leading-snug text-navy-900">{c.title}</h3>
-                <p className="mt-1 text-sm text-navy-500">{c.meta}</p>
-                <p className="mt-1 text-sm text-navy-500">{c.stat}</p>
+                <p className="mt-1 truncate text-sm text-navy-500">{c.meta}</p>
+                <p className="mt-1 min-h-5 truncate text-sm text-navy-500">{c.stat}</p>
                 <div className="mt-auto pt-4">
-                  <p className="truncate text-sm font-semibold text-navy-900">{c.price}</p>
+                  <p className="min-h-5 truncate text-sm font-semibold text-navy-900">{c.price}</p>
                   <span className={`${buttonClass.dark} mt-3 w-full`}>
                     {tab.cta} <IconArrow />
                   </span>
