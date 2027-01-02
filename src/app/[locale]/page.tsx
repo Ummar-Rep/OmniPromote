@@ -88,8 +88,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <div className="relative mx-auto grid max-w-7xl grid-cols-1 gap-x-6 px-5 pb-16 pt-10 sm:px-8 lg:grid-cols-12 lg:pb-[calc(var(--u)*5)] lg:pt-[calc(var(--u)*3.5)]">
             {/* headline */}
             <div className="lg:col-span-5 lg:col-start-1 lg:row-start-1">
-              <span className="font-pixel text-sm text-navy-800">[1/3]</span>
-              <h1 className="mt-3 font-[family-name:var(--font-display)] text-[2.6rem] font-semibold uppercase leading-[0.95] tracking-tight text-navy-900 sm:text-6xl lg:text-[calc(var(--u)*3.6)]">
+              <h1 className="font-[family-name:var(--font-display)] text-[2.6rem] font-semibold uppercase leading-[0.95] tracking-tight text-navy-900 sm:text-6xl lg:text-[calc(var(--u)*3.6)]">
                 {headline.map((w, i) => (
                   <span key={i} className={`block ${["ps-[22%]", "", "ps-[12%]", ""][i % 4]}`}>
                     {i === 2 && <span className="me-3 inline-block h-2.5 w-2.5 translate-y-[-0.2em] bg-navy-900 align-middle" />}
@@ -189,11 +188,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       {/* Channels: three framed cards with live counts */}
       <section className="mx-auto max-w-7xl px-4 py-20">
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <SectionHeading index="02/06" title={t("servicesTitle")} accent={t("servicesAccent")} />
+          <SectionHeading title={t("servicesTitle")} accent={t("servicesAccent")} />
           <p className="max-w-sm text-sm text-navy-500">{t("servicesBody")}</p>
         </div>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
+        <div className="mt-12 grid gap-6 lg:grid-cols-3">
           {channels.map((c, i) => (
             <div key={c.href} className="px-lift group flex flex-col rounded-2xl border-2 border-navy-900 bg-white p-7">
               <div className="flex items-start justify-between gap-3">
@@ -203,7 +202,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               <h3 className="mt-6 text-xl font-semibold uppercase">{c.title}</h3>
               <p className="mt-3 flex-1 text-sm text-navy-500">{c.body}</p>
               <span className="mt-4 w-fit rounded-md border-2 border-navy-900 bg-gold-100 px-2 py-0.5 text-xs font-semibold">{t("liveCount", { count: c.count })}</span>
-              <div className="mt-6 flex flex-wrap items-center gap-3">
+              <div className="mt-6 flex flex-col items-start gap-3">
                 <Link href={c.href} className={buttonClass.primary}>
                   {c.cta} <IconArrow />
                 </Link>
@@ -237,7 +236,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       {featured.length > 0 && (
         <section className="border-y-2 border-navy-900 bg-gold-100 py-20">
           <div className="mx-auto max-w-7xl px-4">
-            <SectionHeading index="03/06" title={`${t("featuredBold")} ${t("featuredLight")}`} />
+            <SectionHeading title={`${t("featuredBold")} ${t("featuredLight")}`} />
             <div className="mt-12 space-y-6">
               {featured.map((f, i) => (
                 <Link
@@ -266,7 +265,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       {/* How it works */}
       <section id="how" className="mx-auto max-w-7xl px-4 py-20">
-        <SectionHeading index="04/06" title={t("howTitle")} />
+        <SectionHeading title={t("howTitle")} />
         <div className="mt-10 grid gap-6 md:grid-cols-2">
           {steps.map((s, si) => (
             <div key={s.title} className={`rounded-2xl border-2 border-navy-900 p-7 text-navy-900 ${si === 0 ? "bg-gold-500" : "bg-white"}`}>
@@ -290,7 +289,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <section className="border-y-2 border-navy-900 bg-gold-100 py-20 text-navy-900">
         <div className="mx-auto grid max-w-7xl gap-12 px-4 lg:grid-cols-[1fr_1.4fr]">
           <div>
-            <SectionHeading index="05/06" title={t("faqTitle")} accent={t("faqAccent")} />
+            <SectionHeading title={t("faqTitle")} accent={t("faqAccent")} />
             <div aria-hidden className="mt-10 hidden grid-cols-4 gap-2 lg:grid lg:w-40">
               {[1, 0, 1, 1, 0, 1, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1].map((on, i) => (
                 <span key={i} className={`aspect-square ${on ? "bg-gold-500" : ""}`} />
