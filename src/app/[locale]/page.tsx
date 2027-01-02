@@ -63,10 +63,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     { icon: <IconStar />, count: influencers ?? 0, title: t("influencersTitle"), body: t("influencersBody"), href: "/influencers", cta: t("influencersCta"), owner: "/signup?role=agency", ownerCta: t("influencersAgencyCta") },
   ];
   const stats = [
-    { value: String(events ?? 0), label: t("statsEvents") },
-    { value: String(spaces ?? 0), label: t("statSpaces") },
-    { value: String(influencers ?? 0), label: t("statInfluencers") },
-    { value: "7", label: t("statsEmirates") },
+    { value: String(events ?? 0), label: t("statsEvents"), body: t("statsEventsBody"), icon: <IconCalendar /> },
+    { value: String(spaces ?? 0), label: t("statSpaces"), body: t("statSpacesBody"), icon: <IconBillboard /> },
+    { value: String(influencers ?? 0), label: t("statInfluencers"), body: t("statInfluencersBody"), icon: <IconStar /> },
+    { value: "7", label: t("statsEmirates"), body: t("statsEmiratesBody"), icon: <PixelHeart className="w-7" /> },
   ];
   const steps = [
     { title: t("forOrganizers"), items: [t("org1"), t("org2"), t("org3"), t("org4")] },
@@ -214,22 +214,52 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           ))}
         </div>
 
-        <div className="mt-14 grid grid-cols-2 overflow-hidden rounded-2xl border-2 border-navy-900 sm:grid-cols-4">
-          {stats.map((s, i) => (
-            <div key={s.label} className={`flex flex-col items-start gap-2 p-6 ${i % 2 ? "bg-gold-100" : "bg-white"} ${i > 0 ? "sm:border-s-2 sm:border-navy-900" : ""}`}>
-              <span className="font-pixel text-5xl font-bold leading-none text-navy-900">{s.value}</span>
-              <span className="text-xs font-semibold uppercase text-navy-900">{s.label}</span>
-            </div>
-          ))}
-        </div>
+      </section>
 
-        <p className="mt-8 flex flex-wrap items-center justify-center gap-3 rounded-xl border-2 border-navy-900 bg-gold-500 px-6 py-3 text-center text-sm text-navy-900">
-          <span className="font-pixel text-sm font-bold">0%</span>
-          {t("foundingBanner")}
-          <Link href="/signup" className="font-semibold underline decoration-2 underline-offset-4">
-            {t("offerCta")}
-          </Link>
-        </p>
+      {/* Numbers + Founding Partner offer: its own section, sized to fill one screen below the sticky header on laptops and desktops */}
+      <section className="stats-fit border-y-2 border-navy-900 bg-gold-100">
+        <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-16 lg:min-h-[calc(100svh-4.125rem-4px)] lg:gap-[calc(var(--s)*2)] lg:py-[calc(var(--s)*3)]">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <SectionHeading title={t("numbersTitle")} accent={t("numbersAccent")} />
+            <p className="max-w-sm text-sm text-navy-500">{t("numbersBody")}</p>
+          </div>
+
+          <div className="grid flex-1 grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-[calc(var(--s)*1.5)]">
+            {stats.map((s, i) => {
+              const dark = i === stats.length - 1;
+              return (
+                <div
+                  key={s.label}
+                  className={`px-lift flex flex-col justify-between gap-6 rounded-2xl border-2 border-navy-900 p-5 sm:p-7 lg:p-[calc(var(--s)*1.75)] ${dark ? "bg-navy-900 text-white" : "bg-white text-navy-900"}`}
+                >
+                  <span className={`grid h-12 w-12 place-items-center rounded-xl border-2 sm:h-14 sm:w-14 ${dark ? "border-gold-500 bg-gold-500 text-navy-900" : "border-navy-900 bg-gold-500 text-navy-900"}`}>{s.icon}</span>
+                  <div>
+                    <span dir="ltr" className={`block font-pixel text-6xl font-bold leading-none sm:text-7xl lg:text-[calc(var(--s)*9)] ${dark ? "text-gold-500" : "text-navy-900"}`}>{s.value}</span>
+                    <span className="mt-4 block text-sm font-semibold uppercase">{s.label}</span>
+                    <span className={`mt-1 block text-sm ${dark ? "text-white/70" : "text-navy-500"}`}>{s.body}</span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="relative overflow-hidden rounded-2xl border-2 border-navy-900 bg-gold-500">
+            <div className="px-grid pointer-events-none absolute inset-0 opacity-60" />
+            <div className="relative flex flex-col gap-6 p-6 sm:p-8 lg:flex-row lg:items-center lg:gap-10 lg:py-[calc(var(--s)*1.75)]">
+              <span dir="ltr" className="shrink-0 font-[family-name:var(--font-display)] text-7xl font-bold leading-none tracking-tight text-navy-900 sm:text-8xl lg:text-[calc(var(--s)*6.5)]">
+                0<span className="text-white [-webkit-text-stroke:2px_#111]">%</span>
+              </span>
+              <div className="flex-1">
+                <span className="inline-block rounded-md border-2 border-navy-900 bg-white px-2 py-0.5 text-xs font-semibold uppercase">{t("offerEyebrow")}</span>
+                <h3 className="mt-3 text-2xl font-semibold uppercase leading-tight sm:text-3xl">{t("offerTitle")}</h3>
+                <p className="mt-2 max-w-2xl text-sm text-navy-900">{t("offerBody")}</p>
+              </div>
+              <Link href="/signup?role=organizer" className={`${buttonClass.primary} shrink-0 self-start lg:self-center`}>
+                {t("offerCta")} <IconArrow />
+              </Link>
+            </div>
+          </div>
+        </div>
       </section>
 
       {/* Featured listings: numbered framed cards */}

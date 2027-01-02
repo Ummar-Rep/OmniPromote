@@ -203,3 +203,9 @@ html[dir="rtl"] .svc-tab:focus-visible .svc-go { transform: translateX(-4px); }
 .hero-fit {
   --u: clamp(0.7rem, (100svh - 5rem) / 58, 1rem);
 }
+
+/* Numbers + offer section: --s scales its spacing and numbers so the whole section fits one screen
+   below the 4.125rem sticky header, from short laptops (~720px tall) up to tall desktops. */
+.stats-fit {
+  --s: clamp(0.5rem, (100svh - 4.125rem) / 52, 1rem);
+}
