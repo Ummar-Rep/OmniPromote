@@ -11,7 +11,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { IconArrow, IconBillboard, IconCalendar, IconStar } from "@/components/Icons";
 import { BillboardIllustration } from "@/components/ServiceIllustrations";
 import { PixelCta, SectionHeading } from "@/components/PixelBlocks";
-import { PixelArrowUp, PixelHeart, PixelMail, PixelMouse, PixelSmiley, PixelStar } from "@/components/PixelArt";
+import { PixelHeart, PixelMail, PixelMouse, PixelSmiley, PixelStar } from "@/components/PixelArt";
 
 const FEATURED_PER_TAB = 6;
 const HUES = ["#ecd060", "#f6e7a8", "#d9d2c3", "#f3c9a6", "#cfe3d4", "#e9dcf2"];
@@ -167,7 +167,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             {/* stat */}
             <div className="mt-10 lg:col-span-3 lg:col-start-10 lg:row-start-1 lg:mt-[calc(var(--u)*1)] lg:text-end">
               <div className="flex items-end gap-3 lg:justify-end">
-                <PixelArrowUp className="mb-2 w-7 text-navy-900" />
                 <span className="font-pixel text-7xl font-bold leading-none lg:text-[calc(var(--u)*4.5)] text-navy-900">7</span>
                 <span className="pb-1 font-[family-name:var(--font-display)] text-2xl font-semibold uppercase text-navy-800 lg:text-[calc(var(--u)*1.5)]">{t("heroStatLabel")}</span>
               </div>
