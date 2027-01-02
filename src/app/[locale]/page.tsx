@@ -4,16 +4,27 @@ import { Link } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { pick } from "@/lib/format";
 import { buttonClass } from "@/components/ui";
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { IconArrow, IconBillboard, IconCalendar, IconStar } from "@/components/Icons";
 import { BillboardIllustration } from "@/components/ServiceIllustrations";
 import { PixelCta, SectionHeading } from "@/components/PixelBlocks";
+import { FeaturedListings, type ListingTab } from "@/components/FeaturedListings";
 import { PixelArrowUp, PixelHeart, PixelMail, PixelMouse, PixelSmiley, PixelStar } from "@/components/PixelArt";
 
 type Featured = { kind: "event" | "space" | "influencer"; href: string; title: string; body: string; image: string | null };
 
-export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
+function SampleArt({ hue, icon }: { hue: string; icon: ReactNode }) {
+  return (
+    <div className="relative grid h-full w-full place-items-center overflow-hidden" style={{ background: hue }}>
+      <div className="absolute inset-0 opacity-40" style={{ backgroundImage: "linear-gradient(#ffffff66 1px, transparent 1px), linear-gradient(90deg, #ffffff66 1px, transparent 1px)", backgroundSize: "18px 18px" }} />
+      <span className="relative grid h-16 w-16 place-items-center rounded-xl border-2 border-navy-900 bg-white text-navy-900 shadow-[4px_4px_0_0_#111111]">{icon}</span>
+    </div>
+  );
+}
+
+export default async function HomePage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ mock?: string }> }) {
   const { locale } = await params;
+  const { mock } = await searchParams;
   setRequestLocale(locale as Locale);
   const t = await getTranslations("home");
   const ts = await getTranslations("services");
@@ -75,6 +86,37 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const headline = t("title").split(" ");
   const faqs = [1, 2, 3, 4, 5].map((n) => ({ q: t(`faq${n}q` as "faq1q"), a: t(`faq${n}a` as "faq1a") }));
   const kindLabel = { event: t("typeEvent"), space: t("typeSpace"), influencer: t("typeInfluencer") };
+
+  const hues = ["#ecd060", "#f6e7a8", "#d9d2c3", "#f3c9a6", "#cfe3d4", "#e9dcf2"];
+  const ev = [
+    ["Dubai Food Festival 2027", "Dubai · 14 Feb 2027", "60,000 attendees", "From AED 15,000", "Festival"],
+    ["Abu Dhabi Tech Summit", "Abu Dhabi · 3 Mar 2027", "8,500 attendees", "From AED 25,000", "Conference"],
+    ["Sharjah Family Fun Run", "Sharjah · 21 Jan 2027", "4,000 attendees", "From AED 5,000", "Sports"],
+    ["Marina Music Nights", "Dubai · 7 Feb 2027", "12,000 attendees", "From AED 9,500", "Concert"],
+    ["RAK Adventure Expo", "Ras Al Khaimah · 18 Apr 2027", "6,000 attendees", "From AED 7,000", "Exhibition"],
+  ];
+  const sp = [
+    ["Sheikh Zayed Road unipole", "Al Quoz, Dubai", "420,000 daily views", "AED 38,000 / week", "Billboard"],
+    ["Dubai Mall atrium screen", "Downtown, Dubai", "95,000 daily views", "AED 22,000 / week", "Digital screen"],
+    ["Corniche LED wall", "Corniche, Abu Dhabi", "140,000 daily views", "AED 18,500 / week", "Digital screen"],
+    ["Airport road bridge banner", "Garhoud, Dubai", "310,000 daily views", "AED 27,000 / week", "Bridge banner"],
+    ["City Centre mall lightbox", "Sharjah", "60,000 daily views", "AED 6,500 / week", "Mall"],
+  ];
+  const inf = [
+    ["Sara Al Mansoori", "Food · Dubai", "Instagram 410K · TikTok 220K", "From AED 4,500", "Food"],
+    ["Omar Khalid", "Tech · Abu Dhabi", "YouTube 860K · Instagram 150K", "From AED 9,000", "Tech"],
+    ["Lina Haddad", "Fashion · Dubai", "Instagram 1.2M", "From AED 12,000", "Fashion"],
+    ["Rashid Fitness", "Fitness · Sharjah", "TikTok 540K · Instagram 300K", "From AED 3,800", "Fitness"],
+    ["Noor Travels", "Travel · Dubai", "Instagram 690K", "From AED 6,000", "Travel"],
+  ];
+  const toCards = (rows: string[][], base: string, icon: ReactNode) =>
+    rows.map((r, i) => ({ href: `${base}/${i}`, image: null, title: r[0], meta: r[1], stat: r[2], price: r[3], chip: r[4], art: <SampleArt hue={hues[i % hues.length]} icon={icon} /> }));
+  const tabs: ListingTab[] = [
+    { key: "events", label: "Events", icon: <IconCalendar />, count: mock === "empty" ? 0 : 12, allHref: "/events", allLabel: "See all events", cta: "Sponsor", emptyTitle: "No live events yet", emptyBody: "Events appear here as soon as organisers publish them. List yours first and it will be featured on the home page.", ownerHref: "/signup?role=organizer", ownerCta: t("ctaOrganizer"), items: mock === "empty" ? [] : toCards(ev, "/events", <IconCalendar />) },
+    { key: "spaces", label: "Billboards & screens", icon: <IconBillboard />, count: 8, allHref: "/spaces", allLabel: "See all spaces", cta: "Book", emptyTitle: "No live spaces yet", emptyBody: "", ownerHref: "/signup?role=media_owner", ownerCta: t("spacesOwnerCta"), items: toCards(sp, "/spaces", <IconBillboard />) },
+    { key: "influencers", label: "Influencers", icon: <IconStar />, count: 15, allHref: "/influencers", allLabel: "See all influencers", cta: "Hire", emptyTitle: "No live influencers yet", emptyBody: "", ownerHref: "/signup?role=agency", ownerCta: t("influencersAgencyCta"), items: toCards(inf, "/influencers", <IconStar />) },
+  ];
+  const initialTab = mock === "spaces" ? 1 : mock === "influencers" ? 2 : 0;
 
   return (
     <>
@@ -185,6 +227,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
+      <FeaturedListings title="Live on" accent="OmniPromote" body="A few hand-picked listings from each category. Swipe through, or open the full marketplace." tabs={tabs} initial={initialTab} />
+
       {/* Channels: three framed cards with live counts */}
       <section className="mx-auto max-w-7xl px-4 py-20">
         <div className="flex flex-wrap items-end justify-between gap-6">
@@ -231,37 +275,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </Link>
         </p>
       </section>
-
-      {/* Featured listings: numbered framed cards */}
-      {featured.length > 0 && (
-        <section className="border-y-2 border-navy-900 bg-gold-100 py-20">
-          <div className="mx-auto max-w-7xl px-4">
-            <SectionHeading title={`${t("featuredBold")} ${t("featuredLight")}`} />
-            <div className="mt-12 space-y-6">
-              {featured.map((f, i) => (
-                <Link
-                  key={f.href}
-                  href={f.href}
-                  className="px-lift group relative grid items-center gap-6 overflow-hidden rounded-2xl border-2 border-navy-900 bg-white p-5 text-navy-900 md:grid-cols-[18rem_1fr] md:p-6"
-                >
-                  <div className="aspect-[4/3] overflow-hidden rounded-xl border-2 border-navy-900 bg-gold-500">
-                    {f.image && <img src={f.image} alt="" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy" />}
-                  </div>
-                  <div className="pe-16">
-                    <span className="rounded-md border-2 border-navy-900 bg-gold-500 px-2 py-0.5 text-xs font-semibold uppercase">{kindLabel[f.kind]}</span>
-                    <h3 className="mt-3 text-2xl font-semibold uppercase">{f.title}</h3>
-                    <p className="mt-3 line-clamp-3 text-sm text-navy-500">{f.body}</p>
-                    <span className={`${buttonClass.dark} mt-5`}>
-                      {t("viewDetails")} <IconArrow />
-                    </span>
-                  </div>
-                  <span className="absolute end-6 top-4 font-pixel text-5xl font-bold text-navy-900">0{i + 1}</span>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
 
       {/* How it works */}
       <section id="how" className="mx-auto max-w-7xl px-4 py-20">
